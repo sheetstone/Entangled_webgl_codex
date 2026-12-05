@@ -1,43 +1,52 @@
-# ENTANGLED — Living Network
+# ENTANGLED — V2 · Living Field
 
-A small local WebGL prototype for the *ENTANGLED — Nothing Exists Alone* visual album. It builds one deterministic, spatial filament graph and slowly carries the camera through it. The prototype is wordless in the captured image; the playback controls are HTML outside the canvas and are hidden in exports.
+An experimental branch that renders a procedural universe directly in **native WebGL2 / GLSL ES 3.00**. The field is evaluated mathematically per ray; V2 contains no Three.js dependency, imported meshes, CPU-generated curves, particle scene, or stock background.
 
-## Run locally
+The Three.js project is preserved under [`archive/v1/`](archive/v1/) and on the `V1-Three.js` branch. The V2 Git branch is `V2-Living-Field` (Git refs cannot contain spaces or an em dash; its display name is “V2 — Living Field”).
 
-Requires Node.js 18+ and a WebGL-capable Chromium browser.
+## Run
+
+Requires Node.js 18+, a WebGL2 browser, Python 3 with Pillow for contact-sheet assembly, and FFmpeg for video previews.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the printed local URL. `npm run build` creates the static browser bundle.
+The control panel exposes seed, warp, density, width, brightness, depth haze, camera speed, and resolution scale. `window.renderAtTime(seconds)` renders a deterministic time; `window.setSeed(seed)` changes the procedural world. `H` hides the panel. Preview uses a reduced resolution scale by default; increase it for still captures.
 
-## Determinism and capture
+## Math overview
 
-All procedural geometry uses the fixed seed in `config/visual.json`. The page exposes `window.renderAtTime(seconds)`, which sets camera, signal phases, and shader time from the supplied timeline value and renders one frame without reading the wall clock. Interactive preview loops a 60-second study. Capture can target an arbitrary duration:
+The main field is a jittered 3D Voronoi edge skeleton. At each sample, a 3×3×3 neighborhood of deterministic sites is evaluated; points equidistant from the three nearest sites lie on connected Voronoi edges and share junctions at higher-order ties. Seeded jitter and continuous domain warping bend and de-regularize the field. A secondary finer skeleton is blended into the main field, while spatial noise varies local visibility. A conservative fixed-step ray integrator accumulates a narrow warm core, a restrained halo, and depth attenuation. The warped distance is approximate, not a mathematically exact SDF, so step lengths are capped.
+
+Three comparison configurations are in [`config/presets.json`](config/presets.json): sparse warped backbone, dense interwoven layers, and directional drift with cross-links. Presets share one palette and differ in the field scale, warp, secondary network, flow and density.
+
+## Exploration deliverables
+
+Generate a same-time seed comparison contact sheet:
 
 ```sh
-npm run render -- --duration 45 --fps 30 --width 1920 --height 1080
+npm run seeds
 ```
 
-The capture script writes PNG frames, a provenance manifest, and an MP4 to `exports/`. It requires a locally installed Playwright Chromium and FFmpeg. For a quick browser preview, use `--preview` (640×360, 8 fps, 8 seconds). MP4 is silent unless `--audio path/to/master.wav` is supplied; the script then muxes the original audio stream unchanged when FFmpeg supports it. The default render is silent and does not infer album timing.
+This captures 16 deterministic seeds with the same preset, time and camera framing into `exports/v2-contact/`, then assembles `contact-sheet.png`. Options include `--seeds 17,101,... --preset "B — Interwoven Field" --time 8 --width 640 --height 360`.
 
-## Audio and album timeline
+The checked-in preset hypotheses were compared at the same seed/time before animation. Seed 101 showed an especially legible, varied network, so the three clips use that same seed to isolate preset behavior. Render three short silent comparisons, one per mathematical preset:
 
-Place a licensed local file under `assets/audio/` (ignored by Git). `config/tracklist.example.json` intentionally has null durations and starts: replace them only after measuring the final mastered album. `config/cues.example.json` is an editable empty cue list. The render pipeline currently accepts an audio file for muxing but offline feature extraction and audio-reactive mappings are not implemented yet. No microphone permission is used.
+```sh
+npm run previews -- --duration 6 --fps 12 --width 640 --height 360 --seed 101
+```
 
-## Controls
+Outputs are `exports/v2-previews/A-warped-backbone.mp4`, `B-interwoven-field.mp4`, `C-drift-crosslinks.mp4`, PNG frame sequences, and a render manifest. The 16 seed stills and contact sheet are in `exports/v2-contact/`; matched A/B/C stills for seed 101 are under `exports/v2-config-comparison-final/`.
 
-- Pause / play the preview and scrub the 60-second deterministic loop.
-- Adjust seed, palette, density and camera speed in `config/visual.json` and source constants.
-- Use `window.renderAtTime(seconds)` from the browser console or capture script.
+## Measured preview performance
 
-## Prototype status
+On this MacBook Pro with Apple M1 Pro, Chromium ANGLE Metal, a 1920×1080 viewport and full-resolution canvas, six exact-time render + PNG readback captures took **15.88 s (0.38 captured frames/s)**. This includes screenshot/readback and automation overhead, not just GPU draw time. Native interactive playback and higher export rates need additional shader optimization; the current rendered animations are intentionally 640×360 at 12 fps. A 1920×1080 still from seed 409 / preset B is saved in `exports/v2-final-1080/`.
 
-- Implemented: fixed-seed sparse 3D curve network, cross-lane links, restrained material, depth haze, sparse motes, fixed-time camera and signal placement, browser preview and frame capture path.
-- Partial: the junction study has one explicit geometric split/merge with paired traveling signal heads. General graph-wide branch routing and energy-aware splitting remain unimplemented.
-- Not implemented: eight track states, offline audio analysis, live audio feature preview, editable cue application, branching signal propagation, camera collision validation, resume checkpoints, stress/memory QA, and full album assembly.
-- Export deliverables are only complete after a local browser/FFmpeg render has run and been visually checked. Do not treat unrendered files as proof of a successful film.
+## Current limits
 
-See [ART-DIRECTION-NOTES.md](ART-DIRECTION-NOTES.md) for the current visual decisions and tuning points.
+- Voronoi triple-distance is a connected edge-skeleton estimator, but its distance is only approximate after domain warping. The ray step is clamped; rare thin-edge misses remain possible.
+- The secondary skeleton is a separate seeded network blended into the primary one. It is not globally anchored to the main graph everywhere.
+- Local illumination drifts on deterministic spatial phases; V2 does not yet propagate signals through graph adjacency.
+- Audio, track states, seamless looping, adaptive quality, resume/checkpoint capture, 1080p performance measurements, and final album export remain future work.
+- The 1080p capture rate is slow on this host because the field performs repeated nearest-site searches per ray. Keep 1080p for still review until adaptive field evaluation or a lower-cost field approximation is implemented.

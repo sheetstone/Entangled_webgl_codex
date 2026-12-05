@@ -1,13 +1,17 @@
 {
-  "name": "entangled-living-network",
-  "version": "0.1.0",
+  "name": "entangled-v2-living-field",
+  "version": "2.0.0-experiment",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build",
-    "render": "node scripts/render_frames.mjs"
+    "build": "vite build",
+    "seeds": "node scripts/explore_seeds.mjs",
+    "previews": "node scripts/render_previews.mjs",
+    "benchmark": "node scripts/benchmark.mjs"
   },
-  "dependencies": { "three": "0.160.1" },
-  "devDependencies": { "@types/three": "0.183.1", "typescript": "5.9.3", "vite": "5.4.21", "playwright": "1.58.2" }
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "vite": "5.4.21"
+  }
 }

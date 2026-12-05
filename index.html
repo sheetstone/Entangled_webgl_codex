@@ -1,2 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0d"><title>ENTANGLED — Living Network</title></head><body><canvas id="stage"></canvas><div id="hud"><span class="mark">ENTANGLED</span><span class="caption">A living network · fixed-seed study</span><button id="play">PAUSE</button><input id="scrub" type="range" min="0" max="60" step="0.01" value="0" aria-label="Timeline"><span id="clock">00:00</span></div><script type="module" src="/src/main.ts"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070706">
+  <title>ENTANGLED — V2 · Living Field</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070706;color:#d4c9b6}canvas{display:block;width:100vw;height:100vh}
+    #panel{position:fixed;left:18px;top:18px;width:min(330px,calc(100vw - 36px));padding:16px 18px 13px;background:rgba(14,13,11,.86);border:1px solid rgba(196,161,111,.23);backdrop-filter:blur(14px);transition:opacity .2s}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;letter-spacing:.16em}header b{font-size:12px;font-weight:500}header span{font-size:9px;color:#b99a6e}label{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin:9px 0;font-size:11px;color:#bcb1a0}input,select,button{accent-color:#b48955}input[type=number],select{width:100%;border:1px solid #504334;background:#181613;color:#e3d6c1;padding:5px;font-size:11px}input[type=range]{width:100%;height:15px}#next{padding:3px 8px;background:#252019;color:#e0ca9e;border:1px solid #5b4933}.buttons{display:flex;gap:8px;margin-top:12px}button{border:1px solid #604e37;background:#211d17;color:#dfcba7;padding:6px 10px;font-size:10px;cursor:pointer}small{display:block;margin-top:12px;color:#857c6e;font-size:9px}#error{max-height:35vh;overflow:auto;color:#ffc0a8;font-size:10px;white-space:pre-wrap}body.clean #panel{opacity:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <canvas id="field" aria-label="Procedural living field"></canvas>
+  <aside id="panel">
+    <header><b>ENTANGLED</b><span>V2 · LIVING FIELD</span></header>
+    <label>Preset <select id="preset"></select></label>
+    <label>Seed <input id="seed" type="number" value="17" min="0" max="999999"><button id="next">↻</button></label>
+    <label>Warp <input id="warp" type="range" min="0.2" max="2.8" step="0.01"></label>
+    <label>Density <input id="density" type="range" min="0.1" max="1" step="0.01"></label>
+    <label>Filament width <input id="width" type="range" min="0.006" max="0.065" step="0.001"></label>
+    <label>Brightness <input id="brightness" type="range" min="0.3" max="2.2" step="0.01"></label>
+    <label>Depth haze <input id="haze" type="range" min="0.005" max="0.11" step="0.001"></label>
+    <label>Camera speed <input id="speed" type="range" min="0" max="0.18" step="0.001"></label>
+    <label>Resolution <input id="resolution" type="range" min="0.35" max="1.5" step="0.05" value="0.72"></label>
+    <div class="buttons"><button id="play">Pause</button><button id="hide">Hide controls</button></div>
+    <small id="readout">WebGL2 · deterministic field</small>
+    <pre id="error" hidden></pre>
+  </aside>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
