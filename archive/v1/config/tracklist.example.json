@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "sourceAudio": "../assets/audio/album-master.wav",
+  "tracks": [
+    { "number": 1, "title": "The Observer", "startSeconds": null, "durationSeconds": null },
+    { "number": 2, "title": "The Space Between Us", "startSeconds": null, "durationSeconds": null },
+    { "number": 3, "title": "A Language Without Words", "startSeconds": null, "durationSeconds": null },
+    { "number": 4, "title": "Everything That Breathes", "startSeconds": null, "durationSeconds": null },
+    { "number": 5, "title": "The Invisible Thread", "startSeconds": null, "durationSeconds": null },
+    { "number": 6, "title": "Beyond the Skin of Earth", "startSeconds": null, "durationSeconds": null },
+    { "number": 7, "title": "A Thousand Suns Within", "startSeconds": null, "durationSeconds": null },
+    { "number": 8, "title": "I Am, Therefore We Are", "startSeconds": null, "durationSeconds": null }
+  ],
+  "note": "Populate start/duration from the final mastered audio; null values are intentional placeholders."
+}
