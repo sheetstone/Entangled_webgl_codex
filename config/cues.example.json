@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "cues": [],
+  "schema": { "timeSeconds": "number", "openness": "0..1", "signalDensity": "0..1", "breath": "0..1" },
+  "note": "Add broad, hand-authored structural cues after reviewing the final master."
+}

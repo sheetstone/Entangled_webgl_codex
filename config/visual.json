@@ -1,0 +1,11 @@
+{
+  "seed": 240681,
+  "background": "#080a0d",
+  "filament": "#b5a78d",
+  "accent": "#c8b286",
+  "network": { "lanes": 9, "branchesPerLane": 3, "sampleCount": 46, "dustCount": 260 },
+  "camera": { "fov": 47, "speed": 0.72, "breathPeriodSeconds": 16.98, "turnRate": 0.021 },
+  "signals": { "count": 8, "speed": 0.035, "size": 9, "intensity": 0.72 },
+  "audioReactiveMix": 0.18,
+  "capture": { "width": 1920, "height": 1080, "fps": 30, "durationSeconds": 45 }
+}

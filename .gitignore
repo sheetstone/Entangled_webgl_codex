@@ -1,0 +1,8 @@
+node_modules/
+dist/
+exports/*
+!exports/.gitkeep
+assets/audio/*
+!assets/audio/.gitkeep
+*.log
+*.tsbuildinfo
