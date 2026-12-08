@@ -17,7 +17,7 @@ The control panel exposes seed, warp, density, width, brightness, depth haze, ca
 
 ## Math overview
 
-The main field is a jittered 3D Voronoi edge skeleton. At each sample, a 3×3×3 neighborhood of deterministic sites is evaluated; points equidistant from the three nearest sites lie on connected Voronoi edges and share junctions at higher-order ties. Seeded jitter and continuous domain warping bend and de-regularize the field. A secondary finer skeleton is blended into the main field, while spatial noise varies local visibility. A conservative fixed-step ray integrator accumulates a narrow warm core, a restrained halo, and depth attenuation. The warped distance is approximate, not a mathematically exact SDF, so step lengths are capped.
+The main field is a jittered 3D Voronoi edge skeleton. At each sample, a 3×3×3 neighborhood of deterministic sites is evaluated; points equidistant from the three nearest sites lie on connected Voronoi edges and share junctions at higher-order ties. Seeded jitter and nested, continuously animated domain warps bend the network into broad cloud-like folds with finer local twists. A secondary finer skeleton is blended into the main field. Each strand receives a seed- and time-dependent width and brightness drift: a narrow ivory core, a broader warm middle, and a very faint wide rim create the bright-center/dark-edge profile. A conservative fixed-step ray integrator adds depth attenuation. The warped distance is approximate, not a mathematically exact SDF, so step lengths are capped.
 
 Three comparison configurations are in [`config/presets.json`](config/presets.json): sparse warped backbone, dense interwoven layers, and directional drift with cross-links. Presets share one palette and differ in the field scale, warp, secondary network, flow and density.
 
@@ -41,7 +41,7 @@ Outputs are `exports/v2-previews/A-warped-backbone.mp4`, `B-interwoven-field.mp4
 
 ## Measured preview performance
 
-On this MacBook Pro with Apple M1 Pro, Chromium ANGLE Metal, a 1920×1080 viewport and full-resolution canvas, six exact-time render + PNG readback captures took **15.88 s (0.38 captured frames/s)**. This includes screenshot/readback and automation overhead, not just GPU draw time. Native interactive playback and higher export rates need additional shader optimization; the current rendered animations are intentionally 640×360 at 12 fps. A 1920×1080 still from seed 409 / preset B is saved in `exports/v2-final-1080/`.
+On this MacBook Pro with Apple M1 Pro, Chromium ANGLE Metal, a 1920×1080 viewport and full-resolution canvas, three exact-time render + PNG readback captures took **8.91 s (0.34 captured frames/s)**. This includes screenshot/readback and automation overhead, not just GPU draw time. Native interactive playback and higher export rates need additional shader optimization; the current rendered animations are intentionally 640×360 at 12 fps. A 1920×1080 still from seed 101 / preset B is saved in `exports/v2-final-1080/`.
 
 ## Current limits
 

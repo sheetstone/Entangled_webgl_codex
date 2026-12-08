@@ -17,7 +17,7 @@ try{
   const shaderError=await page.locator('#error').textContent();if(shaderError?.trim())throw Error(shaderError);
   await page.evaluate(()=>{document.body.classList.add('clean');window.setResolutionScale(1);window.renderAtTime(8);});
   await page.addStyleTag({content:'#panel{display:none!important}'});
-  const still=path.join(out,'still-1080p-seed-00409.png');await page.locator('#field').screenshot({path:still});
+  const still=path.join(out,`still-1080p-seed-${String(seed).padStart(5,'0')}.png`);await page.locator('#field').screenshot({path:still});
   const renderer=await page.evaluate(()=>window.getWebGLInfo());
   const started=performance.now();
   for(let i=0;i<frames;i++){

@@ -1,0 +1,92 @@
+{
+  "tracks": [
+    {
+      "index": 0,
+      "title": "The Observer",
+      "slug": "01-the-observer",
+      "mode": "emergence",
+      "audioFile": "The Observer — Inner Cosmos Experiment 01.mp3",
+      "previewStartSeconds": 181.5,
+      "audioDurationSeconds": 243.998667,
+      "parameters": { "seed": 101, "warp": 0.62, "density": 0.34, "width": 0.018, "brightness": 0.94, "haze": 0.050, "speed": 0.030, "fieldScale": 0.52, "secondary": 0.12, "flow": 0.34 },
+      "visualIdea": "Sparse filaments emerge from near-black; intimate framing and slow forward drift."
+    },
+    {
+      "index": 1,
+      "title": "The Space Between Us",
+      "slug": "02-the-space-between-us",
+      "mode": "dual-bridge",
+      "audioFile": "The Space Between Us — Inner Cosmos Experiment 02.mp3",
+      "previewStartSeconds": 178.5,
+      "audioDurationSeconds": 243.998667,
+      "parameters": { "seed": 203, "warp": 1.02, "density": 0.62, "width": 0.021, "brightness": 1.08, "haze": 0.042, "speed": 0.068, "fieldScale": 0.61, "secondary": 0.38, "flow": 0.62 },
+      "visualIdea": "Two offset connected fields approach and overlap, with a soft central bridge region."
+    },
+    {
+      "index": 2,
+      "title": "A Language Without Words",
+      "slug": "03-a-language-without-words",
+      "mode": "uneven-signals",
+      "audioFile": "A Language Without Words — ENTANGLED 03.mp3",
+      "previewStartSeconds": 176.5,
+      "audioDurationSeconds": 249.358667,
+      "parameters": { "seed": 307, "warp": 1.42, "density": 0.56, "width": 0.019, "brightness": 1.16, "haze": 0.040, "speed": 0.083, "fieldScale": 0.64, "secondary": 0.40, "flow": 1.05 },
+      "visualIdea": "Incommensurate local illumination rhythms and gentle sideways parallax suggest a call-and-response."
+    },
+    {
+      "index": 3,
+      "title": "Everything That Breathes",
+      "slug": "04-everything-that-breathes",
+      "mode": "coupled-breath",
+      "audioFile": "Everything That Breathes — ENTANGLED 04.mp3",
+      "previewStartSeconds": 235.5,
+      "audioDurationSeconds": 249.598667,
+      "parameters": { "seed": 409, "warp": 1.04, "density": 0.72, "width": 0.023, "brightness": 1.10, "haze": 0.044, "speed": 0.070, "fieldScale": 0.62, "secondary": 0.52, "flow": 0.76 },
+      "visualIdea": "Primary and secondary scales gently expand and contract together."
+    },
+    {
+      "index": 4,
+      "title": "The Invisible Thread",
+      "slug": "05-the-invisible-thread",
+      "mode": "hidden-reveal",
+      "audioFile": "The Invisible Thread — Inner Cosmos Experiment 03.mp3",
+      "previewStartSeconds": 196.5,
+      "audioDurationSeconds": 244.078667,
+      "parameters": { "seed": 521, "warp": 1.30, "density": 0.53, "width": 0.018, "brightness": 1.00, "haze": 0.046, "speed": 0.074, "fieldScale": 0.65, "secondary": 0.30, "flow": 0.68 },
+      "visualIdea": "A finer companion skeleton slowly reveals links that were initially hard to see."
+    },
+    {
+      "index": 5,
+      "title": "Beyond the Skin of Earth",
+      "slug": "06-beyond-the-skin-of-earth",
+      "mode": "open-expanse",
+      "audioFile": "Beyond the Skin of Earth — ENTANGLED 06.mp3",
+      "previewStartSeconds": 155,
+      "audioDurationSeconds": 249.598667,
+      "parameters": { "seed": 631, "warp": 0.82, "density": 0.31, "width": 0.026, "brightness": 0.92, "haze": 0.026, "speed": 0.052, "fieldScale": 0.45, "secondary": 0.14, "flow": 0.40 },
+      "visualIdea": "Elongated spatial cells leave broad chambers between rare long connections."
+    },
+    {
+      "index": 6,
+      "title": "A Thousand Suns Within",
+      "slug": "07-a-thousand-suns-within",
+      "mode": "luminous-expansion",
+      "audioFile": "A Thousand Suns Within — ENTANGLED 07.mp3",
+      "previewStartSeconds": 141.5,
+      "audioDurationSeconds": 244.798667,
+      "parameters": { "seed": 743, "warp": 1.18, "density": 0.79, "width": 0.021, "brightness": 1.48, "haze": 0.042, "speed": 0.086, "fieldScale": 0.68, "secondary": 0.60, "flow": 0.88 },
+      "visualIdea": "Several scales open outward and local light slowly gathers without flashing."
+    },
+    {
+      "index": 7,
+      "title": "I Am, Therefore We Are",
+      "slug": "08-i-am-therefore-we-are",
+      "mode": "intimate-return",
+      "audioFile": "I Am, Therefore We Are — ENTANGLED 08.mp3",
+      "previewStartSeconds": 190.5,
+      "audioDurationSeconds": 244.958667,
+      "parameters": { "seed": 101, "warp": 0.82, "density": 0.51, "width": 0.019, "brightness": 0.96, "haze": 0.050, "speed": 0.036, "fieldScale": 0.57, "secondary": 0.32, "flow": 0.46 },
+      "visualIdea": "The camera eases back toward a close, quieter network, recalling the opening."
+    }
+  ]
+}

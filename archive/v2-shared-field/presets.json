@@ -1,0 +1,44 @@
+{
+  "seedSet": [17, 101, 203, 307, 409, 521, 631, 743, 857, 967, 1081, 1201, 1327, 1451, 1597, 1777],
+  "presets": {
+    "A — Warped Backbone": {
+      "seed": 17,
+      "warp": 0.72,
+      "density": 0.40,
+      "width": 0.038,
+      "brightness": 1.05,
+      "haze": 0.032,
+      "speed": 0.085,
+      "fieldScale": 0.51,
+      "secondary": 0.18,
+      "flow": 0.38,
+      "description": "Large, quiet connected Voronoi ridges with restrained warping."
+    },
+    "B — Interwoven Field": {
+      "seed": 17,
+      "warp": 1.15,
+      "density": 0.70,
+      "width": 0.025,
+      "brightness": 1.28,
+      "haze": 0.044,
+      "speed": 0.082,
+      "fieldScale": 0.64,
+      "secondary": 0.42,
+      "flow": 0.78,
+      "description": "Layered edge skeletons, fine anchored structure and open pockets."
+    },
+    "C — Drift and Crosslinks": {
+      "seed": 17,
+      "warp": 1.54,
+      "density": 0.56,
+      "width": 0.031,
+      "brightness": 1.20,
+      "haze": 0.028,
+      "speed": 0.105,
+      "fieldScale": 0.55,
+      "secondary": 0.31,
+      "flow": 1.24,
+      "description": "Directional, anisotropic flow with broader lateral chambers."
+    }
+  }
+}
