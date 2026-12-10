@@ -1,0 +1,15 @@
+{
+  "sample_rate": 48000,
+  "duration": 48,
+  "phrase_beats": 32,
+  "surf_start_seconds": 12,
+  "drop_scan_start_seconds": 5,
+  "drop_length_seconds": 0.16,
+  "surf_filter": "highpass=f=240,lowpass=f=4900,equalizer=f=1900:t=q:w=0.6:g=-6",
+  "drop_filter": "highpass=f=680,lowpass=f=6400",
+  "drop_beat_offsets": [6.5, 14.5, 21.75, 30.5],
+  "variants": {"Subtle": [-24, -32], "Immersive": [-17, -24]},
+  "target_lufs": -14,
+  "ceiling_dbtp": -1,
+  "seed": 301
+}

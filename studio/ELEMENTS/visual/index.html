@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tidal Force</title>
+<style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}pre{color:white}</style>
+<canvas aria-label="Tidal Force wave shader"></canvas>
+<pre hidden></pre>
+<script type="module">
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', {preserveDrawingBuffer:true});
+async function setup(){
+  const fragment = window.tidalSource ?? await (await fetch(location.search === '?breaker' ? './breaker.frag.glsl' : './tidal.frag.glsl')).text();
+  const program = gl.createProgram();
+  const vertex = `#version 300 es
+  void main(){
+    vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+    gl_Position = vec4(p*2.-1.,0.,1.);
+  }`;
+  for(const [type, text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,text);
+    gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const uniforms = Object.fromEntries(['resolution','time','swell','drops'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  let playing = !window.tidalSource;
+  function draw(time,swell,drops){
+    if(canvas.width!==innerWidth || canvas.height!==innerHeight){
+      canvas.width=innerWidth;canvas.height=innerHeight;
+      gl.viewport(0,0,canvas.width,canvas.height);
+    }
+    gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);
+    gl.uniform1f(uniforms.time,time);
+    gl.uniform1f(uniforms.swell,swell);
+    gl.uniform4fv(uniforms.drops,drops);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  window.renderAtTime=(time,swell=0,drops=[-1,-1,-1,-1])=>{playing=false;draw(time,swell,drops);};
+  if(playing){
+    const start=performance.now();
+    function tick(now){
+      if(!playing)return;
+      const t=(now-start)/1000;
+      draw(t,.5-.5*Math.cos(t*.42),[t%3,-1,-1,-1]);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+}
+setup().catch(error=>{
+  const info=document.querySelector('pre');
+  info.hidden=false;
+  info.textContent=error.message;
+});
+</script>
+</html>

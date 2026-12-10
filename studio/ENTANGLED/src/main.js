@@ -17,6 +17,26 @@ function compile(type,source,label){
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(`${label} compile failed:\n${gl.getShaderInfoLog(shader)}`);
   return shader;
 }
+const shaderSelect=document.querySelector('#shader');
+let activeShader='field';
+
+function selectShader(name){
+  const previous=activeShader;
+  try{
+    init(name==='language');
+    activeShader=name;
+    shaderSelect.value=name;
+    errorBox.hidden=true;
+    errorBox.textContent='';
+    return true;
+  }catch(error){
+    if(programs.has(previous==='language'))init(previous==='language');
+    shaderSelect.value=previous;
+    fail(String(error));
+    return false;
+  }
+}
+
 function init(language=false){
   if(programs.has(language)){({program,locations}=programs.get(language));return;}
   locations={};
@@ -32,7 +52,8 @@ function init(language=false){
 
 for(const name of Object.keys(presetData.presets)){const option=document.createElement('option');option.value=name;option.textContent=name;ui.preset.append(option);}
 function applyPreset(name){
-  trackIndex=-1;init(false);presetName=name;ui.preset.value=name;
+  if(!selectShader('field'))return;
+  trackIndex=-1;presetName=name;ui.preset.value=name;
   const p=presetData.presets[name];
   for(const key of ['seed','warp','density','width','brightness','haze','speed'])ui[key].value=p[key];
   render(currentTime);
@@ -61,7 +82,8 @@ window.setSeed=seed=>{ui.seed.value=String(Math.max(0,Math.floor(seed)));render(
 window.setPreset=name=>{if(presetData.presets[name])applyPreset(name);};
 window.setTrack=index=>{
   const track=trackData.tracks[Number(index)];if(!track)return false;
-  init(track.index===2);trackIndex=track.index;
+  if(!selectShader(track.index===2?'language':'field'))return false;
+  trackIndex=track.index;
   for(const [key,value] of Object.entries(track.parameters))if(ui[key])ui[key].value=String(value);
   render(currentTime);return true;
 };
@@ -70,7 +92,9 @@ window.setResolutionScale=value=>{resolutionScale=Math.max(.25,Math.min(1.5,Numb
 window.getWebGLInfo=()=>{const ext=gl.getExtension('WEBGL_debug_renderer_info');return{version:gl.getParameter(gl.VERSION),renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR)};};
 function animate(now){if(playing)currentTime+=(now-lastFrame)/1000;lastFrame=now;render(currentTime);requestAnimationFrame(animate);}
 
-try{init();}catch(error){fail(String(error));}
+shaderSelect.onchange=()=>{
+  if(selectShader(shaderSelect.value))render(currentTime);
+};
 ui.preset.onchange=()=>applyPreset(ui.preset.value);
 for(const key of ['seed','warp','density','width','brightness','haze','speed'])ui[key].addEventListener('input',()=>render(currentTime));
 ui.resolution.addEventListener('input',()=>window.setResolutionScale(ui.resolution.value));

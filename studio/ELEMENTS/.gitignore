@@ -1,0 +1,5 @@
+/.venv/
+/originals/
+/samples/*.ogg
+/exports/
+__pycache__/

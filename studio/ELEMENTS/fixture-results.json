@@ -1,0 +1,229 @@
+{
+  "fixture": true,
+  "music": "generated test tones",
+  "original_sha256": null,
+  "start": 0,
+  "bpm": 128,
+  "beat_offset": 0,
+  "recipe": {
+    "sample_rate": 48000,
+    "duration": 48,
+    "phrase_beats": 32,
+    "surf_start_seconds": 12,
+    "drop_scan_start_seconds": 5,
+    "drop_length_seconds": 0.16,
+    "surf_filter": "highpass=f=240,lowpass=f=4900,equalizer=f=1900:t=q:w=0.6:g=-6",
+    "drop_filter": "highpass=f=680,lowpass=f=6400",
+    "drop_beat_offsets": [
+      6.5,
+      14.5,
+      21.75,
+      30.5
+    ],
+    "variants": {
+      "Subtle": [
+        -24,
+        -32
+      ],
+      "Immersive": [
+        -17,
+        -24
+      ]
+    },
+    "target_lufs": -14,
+    "ceiling_dbtp": -1,
+    "seed": 301
+  },
+  "drops": [
+    {
+      "time": 3.0561041666666666,
+      "source_time": 11.98,
+      "velocity": 0.6548674812824085,
+      "pan": -0.20880323275250298
+    },
+    {
+      "time": 6.785208333333333,
+      "source_time": 20.78,
+      "velocity": 0.7471290554814067,
+      "pan": 0.0426803863618893
+    },
+    {
+      "time": 10.196125,
+      "source_time": 11.98,
+      "velocity": 0.9128717274848541,
+      "pan": 0.08413621835113584
+    },
+    {
+      "time": 14.2891875,
+      "source_time": 31.51,
+      "velocity": 0.7963905378785922,
+      "pan": 0.237056367612383
+    },
+    {
+      "time": 18.039645833333335,
+      "source_time": 11.98,
+      "velocity": 0.6866973984396083,
+      "pan": -0.04223154973515805
+    },
+    {
+      "time": 21.797770833333335,
+      "source_time": 15.85,
+      "velocity": 0.9162283538743821,
+      "pan": 0.09413199338877032
+    },
+    {
+      "time": 25.189166666666665,
+      "source_time": 19.77,
+      "velocity": 0.8557130989695804,
+      "pan": 0.07776003445579759
+    },
+    {
+      "time": 29.302541666666666,
+      "source_time": 32.11,
+      "velocity": 0.969722825964917,
+      "pan": -0.005890852536487019
+    },
+    {
+      "time": 33.043729166666665,
+      "source_time": 19.77,
+      "velocity": 0.6896028473330043,
+      "pan": 0.16648677817960955
+    },
+    {
+      "time": 36.79383333333333,
+      "source_time": 36.2,
+      "velocity": 0.9603429899911753,
+      "pan": -0.15331968122872666
+    },
+    {
+      "time": 40.2045625,
+      "source_time": 24.11,
+      "velocity": 0.7372907269686872,
+      "pan": -0.22786149227711003
+    },
+    {
+      "time": 44.293166666666664,
+      "source_time": 24.11,
+      "velocity": 0.7350359897489891,
+      "pan": 0.15120656224324464
+    }
+  ],
+  "sources": [
+    {
+      "role": "surf",
+      "file": "Oceanwavescrushing.ogg",
+      "title": "Oceanwavescrushing",
+      "creator": "Luftrum",
+      "license": "CC BY 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+      "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Oceanwavescrushing.ogg&oldid=1129833281",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
+      "retrieved": "2026-12-08",
+      "sha1": "3a598af423610eefef04c06bed6bcd6be8a28680",
+      "sha256": "2a56648817264b6caa30426baa2245a03041b1febe9faa7b9235d7cc539aa9ca",
+      "duration": 120,
+      "sample_rate": 44100,
+      "channels": 2,
+      "modifications": "Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking",
+      "attribution": "Oceanwavescrushing.ogg by Luftrum (CC BY 3.0 Unported). https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg https://creativecommons.org/licenses/by/3.0/ Modified: Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking."
+    },
+    {
+      "role": "drops",
+      "file": "Drip_coffee_maker_dripping.ogg",
+      "title": "Drip coffee maker dripping",
+      "creator": "hugh",
+      "license": "Public domain dedication by author",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+      "source": "https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg",
+      "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Drip_coffee_maker_dripping.ogg&oldid=1213374931",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Drip_coffee_maker_dripping.ogg",
+      "retrieved": "2026-12-08",
+      "sha1": "e183b6e34a4cc92651bf28675c76b8bece53e8aa",
+      "sha256": "152a731210e505eb1d5bfa0281a075f0e94bd0ec8d8570e46617ed9c512946cf",
+      "duration": 55.222857,
+      "sample_rate": 44100,
+      "channels": 1,
+      "modifications": "Select transient slices, filter, fade, vary level and pan, place on offbeats",
+      "attribution": "Drip_coffee_maker_dripping.ogg by hugh (Public domain dedication by author). https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg https://commons.wikimedia.org/wiki/Template:PD-author Modified: Select transient slices, filter, fade, vary level and pan, place on offbeats."
+    }
+  ],
+  "target_lufs": -17.16,
+  "variants": {
+    "Original": {
+      "lufs": -17.16,
+      "dbtp": -1.71,
+      "gain_db": 1.7699999999999996,
+      "frames": 2304000,
+      "mono_rms": 0.12421378035899978
+    },
+    "Subtle": {
+      "lufs": -17.17,
+      "dbtp": -1.55,
+      "gain_db": 1.7300000000000004,
+      "frames": 2304000,
+      "mono_rms": 0.12390384558634333
+    },
+    "Immersive": {
+      "lufs": -17.16,
+      "dbtp": -1.1,
+      "gain_db": 1.5899999999999999,
+      "frames": 2304000,
+      "mono_rms": 0.12300675929641448
+    }
+  },
+  "music_rms_by_second": [
+    0.11479019553065836,
+    0.09956178050860161,
+    0.09836114615805687,
+    0.09912472921008753,
+    0.09978651930013657,
+    0.09881301071775189,
+    0.0992287286866441,
+    0.11197430927280749,
+    0.1026070271261391,
+    0.09902805221057923,
+    0.09815952496866963,
+    0.10012921676299946,
+    0.09900539016390435,
+    0.09888837044122721,
+    0.09911750706090168,
+    0.11479019553065828,
+    0.09956178050860152,
+    0.0983611461580569,
+    0.09912472921008732,
+    0.09978651930013713,
+    0.09881301071775124,
+    0.09922872868664415,
+    0.11197430927280766,
+    0.10260702712613919,
+    0.09902805221057934,
+    0.09815952496866964,
+    0.10012921676299959,
+    0.09900539016390436,
+    0.09888837044122724,
+    0.09911750706090168,
+    0.11479019553065843,
+    0.09956178050860152,
+    0.09836114615805681,
+    0.09912472921008716,
+    0.09978651930013702,
+    0.09881301071775121,
+    0.09922872868664435,
+    0.11197430927280737,
+    0.10260702712613903,
+    0.09902805221057921,
+    0.09815952496866959,
+    0.10012921676299945,
+    0.09900539016390428,
+    0.09888837044122731,
+    0.09911750706090182,
+    0.11479019553065797,
+    0.09956178050860147,
+    0.09836114615805681
+  ],
+  "timing_source": "synthetic fixture",
+  "pipeline_sha256": "a463c0403192e0bfa99705a906de90736ca6cfcc986926c9d779389bff543d13",
+  "numpy": "2.4.6",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "role": "surf",
+    "file": "Oceanwavescrushing.ogg",
+    "title": "Oceanwavescrushing",
+    "creator": "Luftrum",
+    "license": "CC BY 3.0 Unported",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Oceanwavescrushing.ogg&oldid=1129833281",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
+    "retrieved": "2026-12-08",
+    "sha1": "3a598af423610eefef04c06bed6bcd6be8a28680",
+    "sha256": "2a56648817264b6caa30426baa2245a03041b1febe9faa7b9235d7cc539aa9ca",
+    "duration": 120,
+    "sample_rate": 44100,
+    "channels": 2,
+    "modifications": "Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking",
+    "attribution": "Oceanwavescrushing.ogg by Luftrum (CC BY 3.0 Unported). https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg https://creativecommons.org/licenses/by/3.0/ Modified: Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking."
+  },
+  {
+    "role": "drops",
+    "file": "Drip_coffee_maker_dripping.ogg",
+    "title": "Drip coffee maker dripping",
+    "creator": "hugh",
+    "license": "Public domain dedication by author",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+    "source": "https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg",
+    "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Drip_coffee_maker_dripping.ogg&oldid=1213374931",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Drip_coffee_maker_dripping.ogg",
+    "retrieved": "2026-12-08",
+    "sha1": "e183b6e34a4cc92651bf28675c76b8bece53e8aa",
+    "sha256": "152a731210e505eb1d5bfa0281a075f0e94bd0ec8d8570e46617ed9c512946cf",
+    "duration": 55.222857,
+    "sample_rate": 44100,
+    "channels": 1,
+    "modifications": "Select transient slices, filter, fade, vary level and pan, place on offbeats",
+    "attribution": "Drip_coffee_maker_dripping.ogg by hugh (Public domain dedication by author). https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg https://commons.wikimedia.org/wiki/Template:PD-author Modified: Select transient slices, filter, fade, vary level and pan, place on offbeats."
+  }
+]

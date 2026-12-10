@@ -1,17 +1,14 @@
 {
-  "name": "entangled-v2-living-field",
-  "version": "2.0.0-experiment",
+  "name": "themoon-follower-studio",
   "private": true,
   "type": "module",
+  "workspaces": ["studio/ENTANGLED"],
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "seeds": "node scripts/explore_seeds.mjs",
-    "previews": "node scripts/render_previews.mjs",
-    "benchmark": "node scripts/benchmark.mjs"
-  },
-  "devDependencies": {
-    "playwright": "1.58.2",
-    "vite": "5.4.21"
+    "dev": "npm run dev --workspace entangled-v2-living-field --",
+    "build": "npm run build --workspace entangled-v2-living-field --",
+    "seeds": "npm run seeds --workspace entangled-v2-living-field --",
+    "previews": "npm run previews --workspace entangled-v2-living-field --",
+    "benchmark": "npm run benchmark --workspace entangled-v2-living-field --",
+    "tidal:preview": "node studio/ELEMENTS/visual/render_tidal_preview.mjs"
   }
 }

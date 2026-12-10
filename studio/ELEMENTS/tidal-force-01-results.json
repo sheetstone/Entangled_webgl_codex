@@ -1,0 +1,244 @@
+{
+  "fixture": false,
+  "music": "Tidal Force \u2014 The Bow and the Tide.mp3",
+  "original_sha256": "00da2ccd5be95e8286883487955a0f8f566e28e0deeb57fb29902bb302375a32",
+  "start": 156.51,
+  "bpm": 129.0,
+  "beat_offset": 0.0,
+  "recipe": {
+    "sample_rate": 48000,
+    "duration": 48,
+    "phrase_beats": 32,
+    "surf_start_seconds": 12,
+    "drop_scan_start_seconds": 5,
+    "drop_length_seconds": 0.16,
+    "surf_filter": "highpass=f=240,lowpass=f=4900,equalizer=f=1900:t=q:w=0.6:g=-6",
+    "drop_filter": "highpass=f=680,lowpass=f=6400",
+    "drop_beat_offsets": [
+      6.5,
+      14.5,
+      21.75,
+      30.5
+    ],
+    "variants": {
+      "Subtle": [
+        -24,
+        -32
+      ],
+      "Immersive": [
+        -17,
+        -24
+      ]
+    },
+    "target_lufs": -14,
+    "ceiling_dbtp": -1,
+    "seed": 301
+  },
+  "drops": [
+    {
+      "time": 3.0324791666666666,
+      "source_time": 11.98,
+      "velocity": 0.6548674812824085,
+      "pan": -0.20880323275250298
+    },
+    {
+      "time": 6.732520833333333,
+      "source_time": 20.78,
+      "velocity": 0.7471290554814067,
+      "pan": 0.0426803863618893
+    },
+    {
+      "time": 10.117083333333333,
+      "source_time": 11.98,
+      "velocity": 0.9128717274848541,
+      "pan": 0.08413621835113584
+    },
+    {
+      "time": 14.178354166666667,
+      "source_time": 31.51,
+      "velocity": 0.7963905378785922,
+      "pan": 0.237056367612383
+    },
+    {
+      "time": 17.89975,
+      "source_time": 11.98,
+      "velocity": 0.6866973984396083,
+      "pan": -0.04223154973515805
+    },
+    {
+      "time": 21.628791666666668,
+      "source_time": 15.85,
+      "velocity": 0.9162283538743821,
+      "pan": 0.09413199338877032
+    },
+    {
+      "time": 24.993854166666665,
+      "source_time": 19.77,
+      "velocity": 0.8557130989695804,
+      "pan": 0.07776003445579759
+    },
+    {
+      "time": 29.075416666666666,
+      "source_time": 32.11,
+      "velocity": 0.969722825964917,
+      "pan": -0.005890852536487019
+    },
+    {
+      "time": 32.78754166666667,
+      "source_time": 19.77,
+      "velocity": 0.6896028473330043,
+      "pan": 0.16648677817960955
+    },
+    {
+      "time": 36.508583333333334,
+      "source_time": 36.2,
+      "velocity": 0.9603429899911753,
+      "pan": -0.15331968122872666
+    },
+    {
+      "time": 39.89297916666667,
+      "source_time": 24.11,
+      "velocity": 0.7372907269686872,
+      "pan": -0.22786149227711003
+    },
+    {
+      "time": 43.94977083333333,
+      "source_time": 24.11,
+      "velocity": 0.7350359897489891,
+      "pan": 0.15120656224324464
+    },
+    {
+      "time": 47.66889583333333,
+      "source_time": 31.51,
+      "velocity": 0.9377744742871592,
+      "pan": 0.07730092244492262
+    }
+  ],
+  "sources": [
+    {
+      "role": "surf",
+      "file": "Oceanwavescrushing.ogg",
+      "title": "Oceanwavescrushing",
+      "creator": "Luftrum",
+      "license": "CC BY 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+      "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Oceanwavescrushing.ogg&oldid=1129833281",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
+      "retrieved": "2026-12-08",
+      "sha1": "3a598af423610eefef04c06bed6bcd6be8a28680",
+      "sha256": "2a56648817264b6caa30426baa2245a03041b1febe9faa7b9235d7cc539aa9ca",
+      "duration": 120,
+      "sample_rate": 44100,
+      "channels": 2,
+      "modifications": "Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking",
+      "attribution": "Oceanwavescrushing.ogg by Luftrum (CC BY 3.0 Unported). https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg https://creativecommons.org/licenses/by/3.0/ Modified: Trim, band-limit, narrow stereo, phrase envelope and music-energy ducking."
+    },
+    {
+      "role": "drops",
+      "file": "Drip_coffee_maker_dripping.ogg",
+      "title": "Drip coffee maker dripping",
+      "creator": "hugh",
+      "license": "Public domain dedication by author",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-author",
+      "source": "https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg",
+      "evidence": "https://commons.wikimedia.org/w/index.php?title=File:Drip_coffee_maker_dripping.ogg&oldid=1213374931",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Drip_coffee_maker_dripping.ogg",
+      "retrieved": "2026-12-08",
+      "sha1": "e183b6e34a4cc92651bf28675c76b8bece53e8aa",
+      "sha256": "152a731210e505eb1d5bfa0281a075f0e94bd0ec8d8570e46617ed9c512946cf",
+      "duration": 55.222857,
+      "sample_rate": 44100,
+      "channels": 1,
+      "modifications": "Select transient slices, filter, fade, vary level and pan, place on offbeats",
+      "attribution": "Drip_coffee_maker_dripping.ogg by hugh (Public domain dedication by author). https://commons.wikimedia.org/wiki/File:Drip_coffee_maker_dripping.ogg https://commons.wikimedia.org/wiki/Template:PD-author Modified: Select transient slices, filter, fade, vary level and pan, place on offbeats."
+    }
+  ],
+  "target_lufs": -14.81,
+  "variants": {
+    "Original": {
+      "lufs": -14.81,
+      "dbtp": -3.07,
+      "gain_db": -3.0999999999999996,
+      "frames": 2304000,
+      "mono_rms": 0.15101022906109848
+    },
+    "Subtle": {
+      "lufs": -14.81,
+      "dbtp": -3.13,
+      "gain_db": -3.1400000000000006,
+      "frames": 2304000,
+      "mono_rms": 0.15062848719869662
+    },
+    "Immersive": {
+      "lufs": -14.8,
+      "dbtp": -1.1,
+      "gain_db": -3.26,
+      "frames": 2304000,
+      "mono_rms": 0.1498925982916516
+    }
+  },
+  "music_rms_by_second": [
+    0.2406493771181794,
+    0.23758614664526828,
+    0.2328907925761453,
+    0.23974628888402114,
+    0.24027331191188062,
+    0.23902436841037064,
+    0.25489543261914777,
+    0.19688762970363713,
+    0.13937604037056392,
+    0.1742779257132919,
+    0.20605489426539872,
+    0.2539627423382149,
+    0.25826968606642126,
+    0.2641826575506639,
+    0.25073870963754186,
+    0.24062957948986782,
+    0.23960248533942108,
+    0.240730979778339,
+    0.25267845617677015,
+    0.264342492161752,
+    0.25025595473306117,
+    0.2504738322873838,
+    0.26054391120516895,
+    0.26423755542099275,
+    0.25128307158910934,
+    0.2606492872623618,
+    0.14343400249403282,
+    0.12758022103372238,
+    0.228455588024632,
+    0.20099610827981587,
+    0.11267336344599845,
+    0.14247655467974985,
+    0.20181863356789848,
+    0.1775468787478188,
+    0.1122578114838289,
+    0.19360253553326795,
+    0.19943728833758664,
+    0.16962876017206857,
+    0.09710215534712048,
+    0.20770630720827699,
+    0.19320098208269934,
+    0.1857691536295819,
+    0.19763415017290625,
+    0.17450132588588874,
+    0.21663291429447537,
+    0.2569049832745623,
+    0.26145668438519876,
+    0.24935853438949573
+  ],
+  "timing_source": "manual BPM and phrase offset",
+  "pipeline_sha256": "a463c0403192e0bfa99705a906de90736ca6cfcc986926c9d779389bff543d13",
+  "numpy": "2.4.6",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "timing_analysis": {
+    "method": "Phase coherence of positive 5 ms RMS changes after 145 Hz low-pass, scanning 118\u2013139 BPM",
+    "estimated_bpm": 129,
+    "estimated_grid_origin_seconds": 0.23075,
+    "phrase_downbeat_status": "inferred from repeated bar-energy changes, pending listening",
+    "excerpt_selection": "Includes low-band energy drops around 164 and 183 seconds and return near 201 seconds",
+    "source_duration_seconds": 239.118667,
+    "input_codec": "MP3 48 kHz stereo"
+  }
+}
