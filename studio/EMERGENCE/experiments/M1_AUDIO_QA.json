@@ -1,0 +1,157 @@
+{
+  "score_sha256": "c663a0123edf4f68cded258785a2af9f81b8cb9c6f289ee40ca77b5f2d7b5bb1",
+  "geometry": {
+    "Original - synthetic backing": {
+      "lufs": -15.45,
+      "dbtp": -1.46,
+      "gain_db": 3.210000000000001,
+      "samples": 1440000,
+      "sample_peak": 0.8449463248252869,
+      "dc": [
+        0.0018667209660634398,
+        0.0018667886033654213
+      ],
+      "stereo_correlation": 0.9981868803500421
+    },
+    "Subtle": {
+      "lufs": -15.46,
+      "dbtp": -1.5,
+      "gain_db": 3.1799999999999997,
+      "samples": 1440000,
+      "sample_peak": 0.8417878746986389,
+      "dc": [
+        0.001860339310951531,
+        0.0018604290671646595
+      ],
+      "stereo_correlation": 0.9980688237987797
+    },
+    "Integrated": {
+      "lufs": -15.46,
+      "dbtp": -1.15,
+      "gain_db": 3.030000000000001,
+      "samples": 1440000,
+      "sample_peak": 0.8757970929145813,
+      "dc": [
+        0.001828664680942893,
+        0.0018286294071003795
+      ],
+      "stereo_correlation": 0.9974542483121355
+    }
+  },
+  "ratios": {
+    "frequencies": {
+      "Pure 5-4": {
+        "fundamental": 220.0,
+        "upper": 275.0,
+        "partner": 275.0,
+        "beat_hz": 0.0
+      },
+      "Equal tempered third": {
+        "fundamental": 220.0,
+        "upper": 277.1826309768721,
+        "partner": 277.1826309768721,
+        "beat_hz": 0.0
+      },
+      "Pure 5-4 with 1.35 Hz beating": {
+        "fundamental": 220.0,
+        "upper": 275.0,
+        "partner": 276.35,
+        "beat_hz": 1.3500000000000227
+      }
+    },
+    "measurements": {
+      "Pure 5-4": {
+        "lufs": -15.06,
+        "dbtp": -9.12,
+        "gain_db": 2.9800000000000004,
+        "samples": 288000,
+        "sample_peak": 0.35012558102607727,
+        "dc": [
+          -2.7802163349299747e-11,
+          -2.7802163349299747e-11
+        ],
+        "stereo_correlation": 0.9999999999999998
+      },
+      "Equal tempered third": {
+        "lufs": -14.99,
+        "dbtp": -8.99,
+        "gain_db": 3.0100000000000016,
+        "samples": 288000,
+        "sample_peak": 0.35523006319999695,
+        "dc": [
+          -1.497407353667768e-08,
+          -1.497407353667768e-08
+        ],
+        "stereo_correlation": 0.9999999999999998
+      },
+      "Pure 5-4 with 1.35 Hz beating": {
+        "lufs": -15.01,
+        "dbtp": -7.85,
+        "gain_db": 4.219999999999999,
+        "samples": 288000,
+        "sample_peak": 0.4051486551761627,
+        "dc": [
+          -6.30991436878503e-09,
+          -5.1195829797734405e-09
+        ],
+        "stereo_correlation": 0.9933395734496209
+      }
+    }
+  },
+  "config": {
+    "bpm": 128,
+    "bars": 16,
+    "seed": 731,
+    "visual_seeds": [
+      731,
+      733,
+      739,
+      743,
+      751,
+      757,
+      761,
+      769,
+      773,
+      787,
+      797,
+      809
+    ],
+    "voices": [
+      {
+        "id": "silver",
+        "k": 3,
+        "n": 8,
+        "rotation": 0,
+        "partials_hz": [
+          587.33,
+          922.4,
+          1488.6,
+          2311.0,
+          3480.0
+        ],
+        "decay_seconds": 0.19
+      },
+      {
+        "id": "ice",
+        "k": 5,
+        "n": 8,
+        "rotation": 2,
+        "partials_hz": [
+          880.0,
+          1430.0,
+          2190.0,
+          3275.0,
+          4940.0
+        ],
+        "decay_seconds": 0.11
+      }
+    ],
+    "stem_db_relative_to_backing": {
+      "Subtle": -25,
+      "Integrated": -17
+    }
+  },
+  "synth_source": "generated, no ACE source used",
+  "numpy": "2.4.6",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+}

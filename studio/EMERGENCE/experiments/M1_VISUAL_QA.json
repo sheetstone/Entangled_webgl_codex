@@ -1,0 +1,110 @@
+{
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+  "browser": "145.0.7632.6",
+  "score_sha256": "c663a0123edf4f68cded258785a2af9f81b8cb9c6f289ee40ca77b5f2d7b5bb1",
+  "shader_sha256": "af1c20c6cc8f1afa950e09fec6eecc2383557e351ef37beb75c88ac875ce2d44",
+  "fixed_seed_png_sha256": "0f53297fa764c32e91fa23088a11cac29ed36f6041cd4563d63e71f14651e586",
+  "still_time": 8.1,
+  "still_seeds": [
+    731,
+    733,
+    739,
+    743,
+    751,
+    757,
+    761,
+    769,
+    773,
+    787,
+    797,
+    809
+  ],
+  "repeatability": "byte-identical, same browser",
+  "intermediate": "JPEG quality 0.97 to H.264",
+  "motion": [
+    {
+      "seed": 731,
+      "width": 1280,
+      "height": 720,
+      "file": "Geometry - Crystal 731.mp4",
+      "frames": 720,
+      "fps": 24,
+      "elapsed_seconds": 10.757312333,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "duration": "30.000000",
+          "nb_frames": "720",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    {
+      "seed": 757,
+      "width": 1280,
+      "height": 720,
+      "file": "Geometry - Crystal 757.mp4",
+      "frames": 720,
+      "fps": 24,
+      "elapsed_seconds": 10.692853125,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "duration": "30.000000",
+          "nb_frames": "720",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    {
+      "seed": 797,
+      "width": 1920,
+      "height": 1080,
+      "file": "Geometry - Crystal 797.mp4",
+      "frames": 720,
+      "fps": 24,
+      "elapsed_seconds": 18.50515625,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24/1",
+          "duration": "30.000000",
+          "nb_frames": "720",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    }
+  ]
+}

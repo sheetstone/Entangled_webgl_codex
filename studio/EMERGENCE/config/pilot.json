@@ -1,0 +1,11 @@
+{
+  "bpm": 128,
+  "bars": 16,
+  "seed": 731,
+  "visual_seeds": [731, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809],
+  "voices": [
+    {"id": "silver", "k": 3, "n": 8, "rotation": 0, "partials_hz": [587.33, 922.4, 1488.6, 2311.0, 3480.0], "decay_seconds": 0.19},
+    {"id": "ice", "k": 5, "n": 8, "rotation": 2, "partials_hz": [880.0, 1430.0, 2190.0, 3275.0, 4940.0], "decay_seconds": 0.11}
+  ],
+  "stem_db_relative_to_backing": {"Subtle": -25, "Integrated": -17}
+}

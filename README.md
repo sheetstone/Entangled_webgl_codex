@@ -6,6 +6,7 @@ A workspace for producing albums, designing sound and building generative visual
 | --- | --- |
 | ENTANGLED | [WebGL2 visualizer and archived Three.js implementation](studio/ENTANGLED/README.md) |
 | ELEMENTS | [Audio production, water-mix pilot and release rendering](studio/ELEMENTS/README.md) |
+| EMERGENCE | [Audio and visual studies](studio/EMERGENCE/PROJECT.md) |
 | ENANTIODROMIA | [Eight-track album](studio/ENANTIODROMIA/README.md) · [Production lessons](studio/ENANTIODROMIA/docs/RESEARCH.md) · [Release guide](studio/ENANTIODROMIA/docs/DELIVERY.md) |
 
 ## Play ENANTIODROMIA
