@@ -1,0 +1,40 @@
+[
+  {
+    "title": "07_One_Stone_Higher_Transformed.wav",
+    "sample_rate": 48000,
+    "frames": 12433856,
+    "duration": 259.03866666666664,
+    "sha256": "d7a1bb46ee2f0ba2429e3065050c555c3fea39a5d84bcfb9efd8bc948f70b16a",
+    "integrated_lufs": -15.85,
+    "true_peak_dbtp": -1.45,
+    "linear_gain_db": -0.9199999999999999,
+    "added_relative_db": -13.000000199152485,
+    "stereo_correlation": 0.9764750841511949,
+    "dc": [
+      -9.261132953440675e-06,
+      5.301622117089189e-05
+    ],
+    "peak": 0.8459324836730957,
+    "reconstruction_max_error": 8.940696716308594e-08,
+    "events": 137
+  },
+  {
+    "title": "08_How_Far_a_Stone_Can_Dance_Transformed.wav",
+    "sample_rate": 48000,
+    "frames": 12430016,
+    "duration": 258.95866666666666,
+    "sha256": "cbd8af45ddb45283a9df35f019624c32c13905262197569644aa82f764f64741",
+    "integrated_lufs": -15.85,
+    "true_peak_dbtp": -2.18,
+    "linear_gain_db": -2.1099999999999994,
+    "added_relative_db": -13.000000107083356,
+    "stereo_correlation": 0.8844009416327403,
+    "dc": [
+      1.0374059727399117e-05,
+      0.00031924485902726707
+    ],
+    "peak": 0.7776018381118774,
+    "reconstruction_max_error": 8.940696716308594e-08,
+    "events": 142
+  }
+]

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杯中一息 · 坎离</title>
+<style>
+body{margin:0;background:#080f13;color:#f8e6c8;font:16px "Songti SC",serif}
+main{width:min(100vw,142vh);margin:3vh auto}
+canvas,audio{display:block;width:100%}
+header,footer{display:flex;align-items:center;justify-content:space-between;letter-spacing:.15em;padding:1em}
+button{background:none;color:inherit;cursor:pointer;border:none;font:inherit;padding:.4em}
+audio{height:36px}
+</style>
+<main>
+<header>坎 ☵　杯中一息　☲ 离<label><input type="checkbox" checked> 字幕</label></header>
+<canvas width="1920" height="1080"></canvas>
+<audio controls preload="auto" src="../exports/glass01/The-Glass-Between-Us.mp4"></audio>
+<footer><button data-t="2">花园</button><button data-t="12">倒影</button><button data-t="26">杯脚</button><button data-t="39">雪夜</button><button data-t="47">吹息</button><button data-t="60">凝固</button><button data-t="68">重逢</button></footer>
+<output></output>
+</main>
+<script src="plates.js"></script>
+<script src="film.js"></script>
+<script type="module">
+const a=document.querySelector('audio'),sub=document.querySelector('input');
+const show=e=>document.querySelector('output').textContent=String(e);
+a.onerror=()=>show('请先渲染本地短片。');
+try{
+ const src={},scores={};
+ for(const k of ['screen.vert','glass.frag'])src[k]=await (await fetch(k)).text();
+ for(const k of ['Water','Fire'])scores[k]=await (await fetch('../exports/full02/'+k+'_timeline.json')).json();
+ const draw=makeFilm(document.querySelector('canvas'),src,scores);
+ let prev=-1;
+ function sync(){
+  const frame=Math.floor(a.currentTime*24);
+  if(frame!==prev)draw(frame/24,sub.checked);
+  prev=frame;requestAnimationFrame(sync);
+ }
+ sub.onchange=()=>prev=-1;
+ for(const b of document.querySelectorAll('button'))b.onclick=()=>a.currentTime=Number(b.dataset.t);
+ a.currentTime=2;sync();
+}catch(e){show(e)}
+</script>
+</html>

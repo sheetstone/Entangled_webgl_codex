@@ -1,0 +1,74 @@
+[
+  {
+    "id": "so_65ad2c60b6f141e1ae6dff24",
+    "title": "The First Knock — ENANTIODROMIA 03 · Thunder",
+    "take": "A",
+    "status": "ready",
+    "duration_sec": 260,
+    "song_page": "https://acemusic.ai/song/m4s2xssev7mz",
+    "model": "acemusic-v1",
+    "local": "originals/03_The_First_Knock_A.flac",
+    "sha256": "b3b7f4a76d50148d3c1f751b401ff5fe9912ff94a355c87baf0a408fdb272719",
+    "actual_seconds": 259.998667,
+    "audio": {
+      "codec_name": "flac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_raw_sample": "16"
+    }
+  },
+  {
+    "id": "so_82024415c5e74eb4bea9931e",
+    "title": "The First Knock — ENANTIODROMIA 03 · Thunder",
+    "take": "B",
+    "status": "ready",
+    "duration_sec": 259,
+    "song_page": "https://acemusic.ai/song/k6r3gpg6adau",
+    "model": "acemusic-v1",
+    "local": "originals/03_The_First_Knock_B.flac",
+    "sha256": "9ec6efa7bef35a4be46edbe89aad15ce168e7225c60ce992438a30f9a058c6db",
+    "actual_seconds": 259.078667,
+    "audio": {
+      "codec_name": "flac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_raw_sample": "16"
+    }
+  },
+  {
+    "id": "so_a8d6413fbfe94d828659f121",
+    "title": "The Long Reply — ENANTIODROMIA 04 · Wind",
+    "take": "A",
+    "status": "ready",
+    "duration_sec": 259,
+    "song_page": "https://acemusic.ai/song/w4iebj2w2ugh",
+    "model": "acemusic-v1",
+    "local": "originals/04_The_Long_Reply_A.flac",
+    "sha256": "0d99a1d0f390f33f1addf25872d92ccbfa50091070dbca960cc16f25f9462663",
+    "actual_seconds": 259.078667,
+    "audio": {
+      "codec_name": "flac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_raw_sample": "16"
+    }
+  },
+  {
+    "id": "so_e3d58448df7345a9903374a9",
+    "title": "The Long Reply — ENANTIODROMIA 04 · Wind",
+    "take": "B",
+    "status": "ready",
+    "duration_sec": 260,
+    "song_page": "https://acemusic.ai/song/53g94n46jm7j",
+    "model": "acemusic-v1",
+    "local": "originals/04_The_Long_Reply_B.flac",
+    "sha256": "7aaf0d7ac51063bcacf8a020f0d719ed31b498fbbeae0961e2cc33751c2a22ea",
+    "actual_seconds": 259.558667,
+    "audio": {
+      "codec_name": "flac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bits_per_raw_sample": "16"
+    }
+  }
+]

@@ -9,6 +9,7 @@
     "seeds": "npm run seeds --workspace entangled-v2-living-field --",
     "previews": "npm run previews --workspace entangled-v2-living-field --",
     "benchmark": "npm run benchmark --workspace entangled-v2-living-field --",
+    "enantiodromia:play": "node studio/ENANTIODROMIA/player/serve.mjs",
     "tidal:preview": "node studio/ELEMENTS/visual/render_tidal_preview.mjs"
   }
 }

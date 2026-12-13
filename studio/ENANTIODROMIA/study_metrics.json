@@ -1,0 +1,47 @@
+{
+  "kind": "synthesis only",
+  "tracks": {
+    "Sky": {
+      "events": 92,
+      "voice": "synthetic vowel, no singer",
+      "source": null
+    },
+    "Ground": {
+      "events": 91,
+      "voice": "synthetic vowel, no singer",
+      "source": null
+    }
+  },
+  "measurements": {
+    "Sky_study": {
+      "lufs": -17.01,
+      "dbtp": -2.19,
+      "comparison_gain_db": 14.96,
+      "samples": 2880000,
+      "peak": 0.7768670320510864,
+      "correlation": 0.9007324417135749,
+      "mono_rms": 0.09562342194057101,
+      "dc": [
+        -4.0910044796227396e-10,
+        -4.936507869146567e-10
+      ],
+      "max_step": 0.06204352527856827,
+      "silent_seconds": 1
+    },
+    "Ground_study": {
+      "lufs": -17.0,
+      "dbtp": -1.57,
+      "comparison_gain_db": 15.170000000000002,
+      "samples": 2880000,
+      "peak": 0.8349134922027588,
+      "correlation": 0.899120714960984,
+      "mono_rms": 0.10062941306008143,
+      "dc": [
+        3.169713658213169e-10,
+        4.2156328428077927e-10
+      ],
+      "max_step": 0.048030875623226166,
+      "silent_seconds": 0
+    }
+  }
+}

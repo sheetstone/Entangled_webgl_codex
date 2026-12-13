@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENANTIODROMIA · 返</title>
+<style>
+*{box-sizing:border-box}body{background:#050609;color:#ece5d8;margin:auto;padding:2.4vh 4vw;font:14px system-ui;max-width:1600px}header,section,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}header{padding-bottom:2vh}h1{font:normal clamp(15px,2vw,26px) Georgia;letter-spacing:.22em;margin:0}small,output{color:#b9a88e;font:12px ui-monospace,monospace;letter-spacing:.08em}canvas{width:100%;aspect-ratio:16/9;display:block;max-height:71vh;object-fit:contain;background:black}button,select{background:#111419;border:1px solid #34373b;border-radius:4px;color:inherit;padding:.6em 1em;cursor:pointer}button:hover,select:hover{border-color:#dbc49d}section{margin:2vh 0;justify-content:flex-start}audio{flex:1;min-width:250px;height:38px;color-scheme:dark}footer{color:#938e87;font-size:12px}canvas:fullscreen{height:100vh;max-height:none}
+</style>
+<header><h1>ENANTIODROMIA　返</h1><small>theMoon follower　 /　 01</small></header>
+<canvas width="1280" height="720"></canvas>
+<section>
+<select id="track" aria-label="音乐"><option value="Sky">The Open Sky</option><option value="Ground">The Ground Beneath</option></select>
+<select id="form" aria-label="形态"><option>Ⅰ　胎膜</option><option>Ⅱ　潮汐</option><option>Ⅲ　花的背面</option></select>
+<select id="seed" aria-label="种子"><option value="1">Seed 01</option><option value="2">Seed 02</option><option value="3">Seed 03</option><option value="4">Seed 04</option></select>
+<audio controls preload="metadata"></audio><button id="screen">全屏</button>
+</section>
+<footer><div><button id="one">第一次反转</button>　<button id="two">第二次反转</button></div><output>LOADING</output><span>双击画面播放或暂停　·　Esc 退出全屏</span></footer>
+<script src="world.js"></script>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), audio=$('audio'), track=$('#track'), form=$('#form'),seed=$('#seed'),statusText=$('output');
+async function load(){
+ const files=['matter.vert','matter.frag','screen.vert','light.frag'];
+ const scores={},src={};
+ async function get(url){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url);return r}
+ for(let f of files)src[f]=await (await get(f)).text();
+ const paint=await makeWorld(canvas,src);
+ const base='../exports/turning01/';
+ for(let name of ['Sky','Ground'])scores[name]=await(await get(base+name+'_timeline.json')).json();
+ function jump(i){let score=scores[track.value];audio.currentTime=score.events.filter(e=>e.instrument==='Phase return')[i].seconds-4}
+ function change(){
+  audio.pause();audio.onloadedmetadata=()=>jump(0);
+  audio.src=base+track.value+'_Turning.wav';
+  form.selectedIndex=track.selectedIndex;seed.selectedIndex=track.selectedIndex;
+ }
+ track.onchange=change;change();
+ $('#one').onclick=()=>jump(0);$('#two').onclick=()=>jump(1);
+ $('#screen').onclick=()=>canvas.requestFullscreen();
+ canvas.ondblclick=()=>audio.paused?audio.play():audio.pause();
+ let previous='';
+ function loop(){
+  const key=[track.value,form.value,seed.value,audio.currentTime].join();
+  if(key!==previous){
+   const f=paint(scores[track.value],audio.currentTime,form.selectedIndex,Number(seed.value),850000);
+   statusText.textContent='MATTER　 '+f.toFixed(3)+' 　FIELD';
+   previous=key;
+  }
+  requestAnimationFrame(loop);
+ }
+ loop();
+}
+load().catch(e=>statusText.textContent=e.message);
+</script></html>

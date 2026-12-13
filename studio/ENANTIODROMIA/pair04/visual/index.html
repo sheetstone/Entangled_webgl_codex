@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艮兑 · 一颗蓝石</title>
+<style>
+body{background:#05080a;color:#edd8b9;margin:0 auto;width:min(100vw,144vh);font:16px "Songti SC",serif}
+header{padding:2vh 1vw;letter-spacing:.23em;display:flex;justify-content:space-between}
+canvas,audio{display:block;width:100%}audio{height:36px}
+nav{display:flex;justify-content:space-around;margin:2vh auto}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:6px}button:hover{color:#8cdfff}
+</style>
+<header>艮 ☶　 一颗蓝石　 ☱ 兑 <span id="state"></span></header>
+<canvas width="1280" height="720"></canvas>
+<audio controls preload="auto" src="../exports/still01/Return.m4a"></audio>
+<nav><button>艮 · 沉积</button><button>松动</button><button>兑 · 轻盈</button><button>五跳</button><button>返乾</button></nav>
+<output></output>
+<script src="../../visual/world.js"></script><script src="return.js"></script>
+<script type="module">
+const a=document.querySelector('audio'),c=document.querySelector('canvas');
+try{
+ const src={},scores={};
+ for(let k of ['screen.vert','light.frag','matter.vert','matter.frag','strata.glsl','fold.glsl'])
+  src[k]=await (await fetch(k.endsWith('.glsl')?k:'../../visual/'+k)).text();
+ for(let k of ['Mountain','Lake','Sky'])scores[k]=await (await fetch((k==='Sky'?'../../exports/turning01/':'../exports/full01/')+k+'_timeline.json')).json();
+ const paint=await film(c,src,scores,true);
+ const dur=d=>d.frames/d.sample_rate,m=dur(scores.Mountain),end=m+dur(scores.Lake);
+ document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{a.currentTime=[0,m-12,m,m+246,end-14][i];a.play()});
+ c.ondblclick=()=>a.paused?a.play():a.pause();
+ let prev=-1;
+ function loop(){
+  const time=a.currentTime;
+  if(prev!==time){
+   paint(time,850000);prev=time;
+   document.querySelector('#state').textContent=time<m?'07　Mountain':time<end?'08　Lake':'01　Sky';
+  }
+  requestAnimationFrame(loop);
+ }
+ loop();
+}catch(e){document.querySelector('output').textContent=String(e)}
+</script></html>

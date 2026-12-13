@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENANTIODROMIA · 叩与应</title>
+<style>
+*{box-sizing:border-box}body{background:#050609;color:#ece5d8;margin:auto;padding:2.4vh 4vw;font:14px system-ui;max-width:1600px}header,section,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}header{padding-bottom:2vh}h1{font:normal clamp(15px,2vw,26px) Georgia;letter-spacing:.22em;margin:0}small,output{color:#b9a88e;font:12px ui-monospace,monospace;letter-spacing:.08em}canvas{width:100%;aspect-ratio:16/9;display:block;max-height:71vh;object-fit:contain;background:black}button,select{background:#111419;border:1px solid #34373b;border-radius:4px;color:inherit;padding:.6em 1em;cursor:pointer}button:hover,select:hover{border-color:#dbc49d}section{margin:2vh 0;justify-content:flex-start}audio{flex:1;min-width:250px;height:38px;color-scheme:dark}footer{color:#938e87;font-size:12px}canvas:fullscreen{height:100vh;max-height:none}
+</style>
+<header><h1>ENANTIODROMIA　叩与应</h1><small>theMoon follower　 /　 02</small></header>
+<canvas width="1280" height="720"></canvas>
+<section>
+<select id="track" aria-label="音乐"><option value="Thunder">震 · The First Knock</option><option value="Wind">巽 · The Long Reply</option></select>
+<select id="seed" aria-label="种子"><option value="1">Seed 01</option><option value="2">Seed 02</option><option value="3">Seed 03</option><option value="4">Seed 04</option><option value="5">Seed 05</option><option value="6">Seed 06</option></select>
+<audio controls preload="metadata"></audio><button id="screen">全屏</button>
+</section>
+<footer><div><button id="one">共鸣</button>　<button id="two">最后的回应</button></div><output>LOADING</output><span>风结束后回到雷　·　双击画面播放或暂停　·　Esc 退出全屏</span></footer>
+<script src="world.js"></script>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), audio=$('audio'), track=$('#track'), seed=$('#seed'),statusText=$('output');
+async function load(){
+ const files=['strata.vert','surface.frag','screen.vert','light.frag','eddies.vert','eddies.frag'];
+ const scores={},src={};
+ async function get(url){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url);return r}
+ for(let f of files)src[f]=await (await get(f)).text();
+ const paint=await makeWorld(canvas,src);
+ const base='../exports/full02/';
+ for(let name of ['Thunder','Wind'])scores[name]=await(await get(base+name+'_timeline.json')).json();
+ function jump(i){audio.currentTime=(track.value==='Thunder'?[162,245]:[73,249.0786666667])[i]}
+ function change(auto=false){
+  audio.pause();audio.onloadedmetadata=()=>{if(!auto)jump(0)};
+  audio.src=base+(track.value==='Thunder'?'03_The_First_Knock':'04_The_Long_Reply')+'_Transformed.wav';
+  seed.value=track.value==='Thunder'?'4':'3';
+  if(auto)audio.play().catch(()=>{});
+ }
+ track.onchange=()=>change();change();
+ audio.onended=()=>{if(track.value==='Wind'){track.value='Thunder';change(true)}};
+ $('#one').onclick=()=>jump(0);$('#two').onclick=()=>jump(1);
+ $('#screen').onclick=()=>canvas.requestFullscreen();
+ canvas.ondblclick=()=>audio.paused?audio.play():audio.pause();
+ let previous='';
+ function loop(){
+  const key=[track.value,seed.value,audio.currentTime].join();
+  if(key!==previous){
+   const f=paint(scores[track.value],audio.currentTime,Number(track.value==="Wind"),Number(seed.value));
+   statusText.textContent='ROOM　 '+f.air.toFixed(3)+' 　AIR';
+   previous=key;
+  }
+  requestAnimationFrame(loop);
+ }
+ loop();
+}
+load().catch(e=>statusText.textContent=e.message);
+</script></html>

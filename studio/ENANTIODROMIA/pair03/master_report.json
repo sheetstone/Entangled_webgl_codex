@@ -1,0 +1,40 @@
+[
+  {
+    "title": "05_A_Finger_of_Water_Transformed.wav",
+    "sample_rate": 48000,
+    "frames": 12433856,
+    "duration": 259.03866666666664,
+    "sha256": "aede1679582dd3136a4fc8375b8e9f2a3334e09577e89a6d0f35dcd929d597b1",
+    "integrated_lufs": -14.99,
+    "true_peak_dbtp": -2.23,
+    "linear_gain_db": -1.6799999999999997,
+    "added_relative_db": -12.999999950161554,
+    "stereo_correlation": 0.7843950281247338,
+    "dc": [
+      2.7487016660669944e-05,
+      4.093955531499845e-05
+    ],
+    "peak": 0.7737230658531189,
+    "reconstruction_max_error": 8.940696716308594e-08,
+    "events": 300
+  },
+  {
+    "title": "06_The_Breath_I_Left_Transformed.wav",
+    "sample_rate": 48000,
+    "frames": 12433856,
+    "duration": 259.03866666666664,
+    "sha256": "6ec3f27b55f69c56c2d10270da367a64ff69512bc14b430d3d5d301d6caf8781",
+    "integrated_lufs": -15.0,
+    "true_peak_dbtp": -1.46,
+    "linear_gain_db": -1.4800000000000004,
+    "added_relative_db": -12.999999875423525,
+    "stereo_correlation": 0.9335221801729949,
+    "dc": [
+      0.00043684872740186274,
+      0.0005008218419567819
+    ],
+    "peak": 0.8424984216690063,
+    "reconstruction_max_error": 8.940696716308594e-08,
+    "events": 329
+  }
+]
