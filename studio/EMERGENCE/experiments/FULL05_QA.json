@@ -1,0 +1,1520 @@
+{
+ "album": {
+  "rate": 48000,
+  "frames": 96896926,
+  "parts": [
+   {
+    "title": "Between Twelve Notes",
+    "start": 0,
+    "overlap": 0,
+    "chapter": 0,
+    "frames": 12230336,
+    "trim_db": -0.05000000000000071
+   },
+   {
+    "title": "Perfect Imperfection",
+    "start": 12010572,
+    "overlap": 219764,
+    "chapter": 12120454,
+    "frames": 12191936,
+    "trim_db": -0.34999999999999964,
+    "transition_peak": 0.42802229164334943,
+    "transition_rms_db": [
+     -30.4,
+     -23.2,
+     -29.2,
+     -25.8,
+     -23.0,
+     -20.6,
+     -18.3,
+     -19.6
+    ]
+   },
+   {
+    "title": "The Geometry of Rhythm",
+    "start": 23995361,
+    "overlap": 207147,
+    "chapter": 24098934,
+    "frames": 12191936,
+    "trim_db": -0.75,
+    "transition_peak": 0.299580466525047,
+    "transition_rms_db": [
+     -19.4,
+     -25.8,
+     -29.1,
+     -27.2,
+     -25.5,
+     -24.4,
+     -22.7,
+     -22.9
+    ]
+   },
+   {
+    "title": "Numbers Beneath the Skin",
+    "start": 35981383,
+    "overlap": 205914,
+    "chapter": 36084340,
+    "frames": 12195776,
+    "trim_db": 0,
+    "transition_peak": 0.658917834506052,
+    "transition_rms_db": [
+     -12.5,
+     -12.3,
+     -12.1,
+     -13.3,
+     -14.2,
+     -29.2,
+     -30.2,
+     -20.6
+    ]
+   },
+   {
+    "title": "The Shape of Growth",
+    "start": 48004728,
+    "overlap": 172431,
+    "chapter": 48090943,
+    "frames": 12149696,
+    "trim_db": -0.75,
+    "transition_peak": 0.28135110006912706,
+    "transition_rms_db": [
+     -21.5,
+     -29.6,
+     -29.1,
+     -27.4,
+     -25.6,
+     -23.6,
+     -21.5,
+     -20.7
+    ]
+   },
+   {
+    "title": "Infinite Within",
+    "start": 59924081,
+    "overlap": 230343,
+    "chapter": 60039252,
+    "frames": 12199616,
+    "trim_db": -1.1500000000000004,
+    "transition_peak": 0.6208689305297296,
+    "transition_rms_db": [
+     -14.5,
+     -14.8,
+     -14.2,
+     -16.1,
+     -27.9,
+     -28.0,
+     -25.4,
+     -25.1
+    ]
+   },
+   {
+    "title": "Beautiful Disorder",
+    "start": 71958571,
+    "overlap": 165126,
+    "chapter": 72041134,
+    "frames": 12214976,
+    "trim_db": -0.5500000000000007,
+    "transition_peak": 0.4830423260199405,
+    "transition_rms_db": [
+     -14.2,
+     -14.1,
+     -14.8,
+     -22.9,
+     -22.8,
+     -24.2,
+     -24.8,
+     -24.2
+    ]
+   },
+   {
+    "title": "Emergence",
+    "start": 83963870,
+    "overlap": 209677,
+    "chapter": 84068708,
+    "frames": 12933056,
+    "trim_db": -0.8499999999999996,
+    "transition_peak": 0.4925923132636595,
+    "transition_rms_db": [
+     -20.4,
+     -20.4,
+     -17.1,
+     -15.9,
+     -16.4,
+     -25.6,
+     -22.4,
+     -19.0
+    ]
+   }
+  ],
+  "wav": {
+   "lufs": -15.1,
+   "peak": -1.8,
+   "lra": 5.7,
+   "s10_s50_s90": [
+    -18.7,
+    -15.0,
+    -13.6
+   ]
+  },
+  "aac": {
+   "lufs": -15.1,
+   "peak": -1.6,
+   "lra": 5.7,
+   "s10_s50_s90": [
+    -18.7,
+    -15.0,
+    -13.6
+   ]
+  },
+  "probes": [
+   {
+    "codec": "pcm_s24le",
+    "duration": "2018.685958",
+    "chapters": 0
+   },
+   {
+    "codec": "aac",
+    "duration": "2018.685958",
+    "chapters": 8
+   }
+  ]
+ },
+ "tracks": [
+  {
+   "track": {
+    "title": "Between Twelve Notes",
+    "number": 1,
+    "frames": 12230336,
+    "gain": -1.6,
+    "unscaled": {
+     "lufs": -13.5,
+     "peak": -0.2,
+     "lra": 6.8,
+     "s10_s50_s90": [
+      -17.7,
+      -13.7,
+      -11.2
+     ]
+    },
+    "master": {
+     "lufs": -15.1,
+     "peak": -1.8,
+     "lra": 6.8,
+     "s10_s50_s90": [
+      -19.3,
+      -15.3,
+      -12.8
+     ]
+    },
+    "aac": {
+     "lufs": -15.1,
+     "peak": -1.8,
+     "lra": 6.8,
+     "s10_s50_s90": [
+      -19.3,
+      -15.3,
+      -12.8
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00015774035700793587,
+      -9.410591450732973e-05
+     ],
+     "sample_peak": 0.8103152513504028,
+     "clips": 0,
+     "correlation": 0.9375
+    },
+    "error": 1.4901161193847656e-07,
+    "notes": 236,
+    "sections": 9,
+    "wav": "WAV/01 Between Twelve Notes.wav",
+    "listen": "Listen/01 Between Twelve Notes.m4a",
+    "verified_reconstruction_error": 1.4901161193847656e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -13.5,
+     "peak": -0.2,
+     "lra": 6.7,
+     "s10_s50_s90": [
+      -17.7,
+      -13.8,
+      -11.3
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.0001894804521634374,
+      -0.00011291954965342936
+     ],
+     "sample_peak": 0.9742133021354675,
+     "clips": 0,
+     "correlation": 0.9412
+    },
+    "added_rms_db": -20.855
+   },
+   "hash": "8028bdb85efd051e7faababece3f6aa32c76b81f0c43fdac8b3614339a644578",
+   "calibration_cents": 3.0541154939452837,
+   "beat_count": 532,
+   "sections": [
+    {
+     "start": 282741,
+     "end": 653540,
+     "mode": "seed",
+     "notes": 7,
+     "voice_rms": 0.0,
+     "gain": 0.0707584369250851,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1203479,
+     "end": 1941801,
+     "mode": "mirror",
+     "notes": 24,
+     "voice_rms": 0.0047,
+     "gain": 0.07766843187977822,
+     "relative_db": -19.29
+    },
+    {
+     "start": 2404981,
+     "end": 3877743,
+     "mode": "chamber",
+     "tag": "01",
+     "notes": 60,
+     "relative_db": -17.53
+    },
+    {
+     "start": 4246977,
+     "end": 4800579,
+     "mode": "bass",
+     "notes": 16,
+     "voice_rms": 0.0006,
+     "gain": 0.08307166248420894,
+     "relative_db": -19.44
+    },
+    {
+     "start": 5446021,
+     "end": 6182182,
+     "mode": "answer",
+     "notes": 24,
+     "voice_rms": 0.0034,
+     "gain": 0.06488932345478066,
+     "relative_db": -18.91
+    },
+    {
+     "start": 7011242,
+     "end": 7558611,
+     "mode": "air",
+     "notes": 16,
+     "voice_rms": 0.0019,
+     "gain": 0.08726385411523296,
+     "relative_db": -21.12
+    },
+    {
+     "start": 8023859,
+     "end": 8944352,
+     "mode": "canon",
+     "notes": 40,
+     "voice_rms": 0.0,
+     "gain": 0.07999712803058548,
+     "relative_db": -17.9
+    },
+    {
+     "start": 9773710,
+     "end": 10699468,
+     "mode": "summit",
+     "notes": 40,
+     "voice_rms": 0.0001,
+     "gain": 0.08807946127004274,
+     "relative_db": -17.26
+    },
+    {
+     "start": 11155968,
+     "end": 11703598,
+     "mode": "home",
+     "notes": 9,
+     "voice_rms": 0.0,
+     "gain": 0.1125016448767566,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "Perfect Imperfection",
+    "number": 2,
+    "frames": 12191936,
+    "gain": -1.9000000000000001,
+    "unscaled": {
+     "lufs": -12.9,
+     "peak": 0.1,
+     "lra": 7.0,
+     "s10_s50_s90": [
+      -17.8,
+      -12.7,
+      -10.9
+     ]
+    },
+    "master": {
+     "lufs": -14.8,
+     "peak": -1.8,
+     "lra": 7.0,
+     "s10_s50_s90": [
+      -19.7,
+      -14.6,
+      -12.8
+     ]
+    },
+    "aac": {
+     "lufs": -14.8,
+     "peak": -1.9,
+     "lra": 7.0,
+     "s10_s50_s90": [
+      -19.7,
+      -14.6,
+      -12.9
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00026133294912049,
+      -0.00016524789269971389
+     ],
+     "sample_peak": 0.8042021989822388,
+     "clips": 0,
+     "correlation": 0.9226
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 237,
+    "sections": 10,
+    "wav": "WAV/02 Perfect Imperfection.wav",
+    "listen": "Listen/02 Perfect Imperfection.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -13.0,
+     "peak": -0.1,
+     "lra": 7.0,
+     "s10_s50_s90": [
+      -17.8,
+      -12.8,
+      -11.0
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00032515600588279116,
+      -0.00020557363685091634
+     ],
+     "sample_peak": 0.9768064022064209,
+     "clips": 0,
+     "correlation": 0.9265
+    },
+    "added_rms_db": -20.546
+   },
+   "hash": "85bf9b54be57d0755c45ed37d8afd06191cfd1c4aa4a0cf947674bac2679cc9c",
+   "calibration_cents": 3.4418158866575537,
+   "beat_count": 522,
+   "sections": [
+    {
+     "start": 361531,
+     "end": 737242,
+     "mode": "seed",
+     "notes": 8,
+     "voice_rms": 0.0,
+     "gain": 0.08471150177794351,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1300077,
+     "end": 2044470,
+     "mode": "bass",
+     "notes": 26,
+     "voice_rms": 0.0,
+     "gain": 0.07550029047562859,
+     "relative_db": -19.4
+    },
+    {
+     "start": 2697480,
+     "end": 3257670,
+     "mode": "air",
+     "notes": 18,
+     "voice_rms": 0.0238,
+     "gain": 0.06410155361021154,
+     "relative_db": -22.48
+    },
+    {
+     "start": 3909335,
+     "end": 4844878,
+     "mode": "answer",
+     "notes": 31,
+     "voice_rms": 0.0026,
+     "gain": 0.06254220553265197,
+     "relative_db": -18.86
+    },
+    {
+     "start": 5218193,
+     "end": 5591338,
+     "mode": "mirror",
+     "notes": 13,
+     "voice_rms": 0.0024,
+     "gain": 0.07158743626034099,
+     "relative_db": -19.15
+    },
+    {
+     "start": 5966609,
+     "end": 7459576,
+     "mode": "chamber",
+     "tag": "02",
+     "notes": 45,
+     "relative_db": -17.52
+    },
+    {
+     "start": 7925546,
+     "end": 8488573,
+     "mode": "air",
+     "notes": 18,
+     "voice_rms": 0.0,
+     "gain": 0.06356635199762556,
+     "relative_db": -21.0
+    },
+    {
+     "start": 8861918,
+     "end": 9796343,
+     "mode": "canon",
+     "notes": 40,
+     "voice_rms": 0.0006,
+     "gain": 0.08084708202465085,
+     "relative_db": -17.94
+    },
+    {
+     "start": 10264455,
+     "end": 11013966,
+     "mode": "summit",
+     "notes": 32,
+     "voice_rms": 0.014,
+     "gain": 0.08438620878709523,
+     "relative_db": -18.12
+    },
+    {
+     "start": 11389363,
+     "end": 11764262,
+     "mode": "home",
+     "notes": 6,
+     "voice_rms": 0.0,
+     "gain": 0.11712291679484087,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "The Geometry of Rhythm",
+    "number": 3,
+    "frames": 12191936,
+    "gain": -1.1,
+    "unscaled": {
+     "lufs": -13.3,
+     "peak": -0.7,
+     "lra": 7.5,
+     "s10_s50_s90": [
+      -17.7,
+      -13.7,
+      -10.6
+     ]
+    },
+    "master": {
+     "lufs": -14.4,
+     "peak": -1.8,
+     "lra": 7.5,
+     "s10_s50_s90": [
+      -18.8,
+      -14.8,
+      -11.7
+     ]
+    },
+    "aac": {
+     "lufs": -14.4,
+     "peak": -1.8,
+     "lra": 7.5,
+     "s10_s50_s90": [
+      -18.8,
+      -14.8,
+      -11.7
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.0003206705920507081,
+      -0.00032106476564902435
+     ],
+     "sample_peak": 0.8169536590576172,
+     "clips": 0,
+     "correlation": 0.9578
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 347,
+    "sections": 10,
+    "wav": "WAV/03 The Geometry of Rhythm.wav",
+    "listen": "Listen/03 The Geometry of Rhythm.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -13.3,
+     "peak": -0.8,
+     "lra": 7.4,
+     "s10_s50_s90": [
+      -17.7,
+      -13.8,
+      -10.6
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00036258490839255746,
+      -0.000362986557884505
+     ],
+     "sample_peak": 0.9034336805343628,
+     "clips": 0,
+     "correlation": 0.9597
+    },
+    "added_rms_db": -20.339
+   },
+   "hash": "68feeddb0d5a452223ec6e5a4a79eb3c2793fdef00b9751c01863871206672d0",
+   "calibration_cents": 1.4982988981466574,
+   "beat_count": 542,
+   "sections": [
+    {
+     "start": 308593,
+     "end": 851190,
+     "mode": "seed",
+     "notes": 19,
+     "voice_rms": 0.0,
+     "gain": 0.0568814964481398,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1484308,
+     "end": 2202806,
+     "mode": "answer",
+     "notes": 32,
+     "voice_rms": 0.0,
+     "gain": 0.0755397874981931,
+     "relative_db": -18.7
+    },
+    {
+     "start": 2742752,
+     "end": 3283067,
+     "mode": "bass",
+     "notes": 24,
+     "voice_rms": 0.0292,
+     "gain": 0.06898993929613925,
+     "relative_db": -21.21
+    },
+    {
+     "start": 3823689,
+     "end": 4723929,
+     "mode": "canon",
+     "notes": 55,
+     "voice_rms": 0.0006,
+     "gain": 0.06525666300304363,
+     "relative_db": -17.94
+    },
+    {
+     "start": 5259978,
+     "end": 5800862,
+     "mode": "air",
+     "notes": 24,
+     "voice_rms": 0.0002,
+     "gain": 0.04906647966712308,
+     "relative_db": -21.01
+    },
+    {
+     "start": 6251112,
+     "end": 7154062,
+     "mode": "mirror",
+     "notes": 40,
+     "voice_rms": 0.0085,
+     "gain": 0.06736814584670432,
+     "relative_db": -19.53
+    },
+    {
+     "start": 7602202,
+     "end": 8323408,
+     "mode": "summit",
+     "notes": 44,
+     "voice_rms": 0.0,
+     "gain": 0.07116823972564247,
+     "relative_db": -17.25
+    },
+    {
+     "start": 8863085,
+     "end": 10303962,
+     "mode": "chamber",
+     "tag": "03",
+     "notes": 76,
+     "relative_db": -17.52
+    },
+    {
+     "start": 10572005,
+     "end": 11111627,
+     "mode": "answer",
+     "notes": 24,
+     "voice_rms": 0.0,
+     "gain": 0.0920329959892221,
+     "relative_db": -18.7
+    },
+    {
+     "start": 11474288,
+     "end": 11831274,
+     "mode": "home",
+     "notes": 9,
+     "voice_rms": 0.0,
+     "gain": 0.0744892595742646,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "Numbers Beneath the Skin",
+    "number": 4,
+    "frames": 12195776,
+    "gain": -1.6,
+    "unscaled": {
+     "lufs": -13.6,
+     "peak": -0.2,
+     "lra": 5.3,
+     "s10_s50_s90": [
+      -17.2,
+      -13.4,
+      -12.2
+     ]
+    },
+    "master": {
+     "lufs": -15.2,
+     "peak": -1.8,
+     "lra": 5.3,
+     "s10_s50_s90": [
+      -18.8,
+      -15.0,
+      -13.8
+     ]
+    },
+    "aac": {
+     "lufs": -15.2,
+     "peak": -1.8,
+     "lra": 5.3,
+     "s10_s50_s90": [
+      -18.8,
+      -15.0,
+      -13.8
+     ]
+    },
+    "stats": {
+     "dc": [
+      0.0001277524016840981,
+      4.2995987021087106e-05
+     ],
+     "sample_peak": 0.8085029125213623,
+     "clips": 0,
+     "correlation": 0.9431
+    },
+    "error": 1.4901161193847656e-07,
+    "notes": 268,
+    "sections": 10,
+    "wav": "WAV/04 Numbers Beneath the Skin.wav",
+    "listen": "Listen/04 Numbers Beneath the Skin.m4a",
+    "verified_reconstruction_error": 1.4901161193847656e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -13.6,
+     "peak": -0.6,
+     "lra": 5.3,
+     "s10_s50_s90": [
+      -17.2,
+      -13.5,
+      -12.2
+     ]
+    },
+    "stats": {
+     "dc": [
+      0.00015368458071946933,
+      5.179521895494999e-05
+     ],
+     "sample_peak": 0.9350656867027283,
+     "clips": 0,
+     "correlation": 0.9491
+    },
+    "added_rms_db": -21.06
+   },
+   "hash": "066bc1707e4514efd227beef8382eed5481c53615da23cd50e2aed3cd9827de8",
+   "calibration_cents": 2.966496337941232,
+   "beat_count": 530,
+   "sections": [
+    {
+     "start": 212084,
+     "end": 581634,
+     "mode": "air",
+     "notes": 12,
+     "voice_rms": 0.0006,
+     "gain": 0.050095838449141804,
+     "relative_db": -21.04
+    },
+    {
+     "start": 1042946,
+     "end": 1779493,
+     "mode": "seed",
+     "notes": 15,
+     "voice_rms": 0.0,
+     "gain": 0.0817257722895461,
+     "relative_db": -20.8
+    },
+    {
+     "start": 2240021,
+     "end": 2974394,
+     "mode": "bass",
+     "notes": 24,
+     "voice_rms": 0.0379,
+     "gain": 0.07498970078572603,
+     "relative_db": -21.75
+    },
+    {
+     "start": 3530959,
+     "end": 4451076,
+     "mode": "mirror",
+     "notes": 28,
+     "voice_rms": 0.0081,
+     "gain": 0.0753100299504038,
+     "relative_db": -19.5
+    },
+    {
+     "start": 5001332,
+     "end": 6481403,
+     "mode": "chamber",
+     "tag": "04",
+     "notes": 64,
+     "relative_db": -17.52
+    },
+    {
+     "start": 6934889,
+     "end": 7487557,
+     "mode": "answer",
+     "notes": 16,
+     "voice_rms": 0.0259,
+     "gain": 0.09192113432508531,
+     "relative_db": -20.31
+    },
+    {
+     "start": 7949766,
+     "end": 8690683,
+     "mode": "air",
+     "notes": 24,
+     "voice_rms": 0.0,
+     "gain": 0.05146820418316955,
+     "relative_db": -21.0
+    },
+    {
+     "start": 9055437,
+     "end": 10164077,
+     "mode": "canon",
+     "notes": 48,
+     "voice_rms": 0.013,
+     "gain": 0.0699658618167015,
+     "relative_db": -18.71
+    },
+    {
+     "start": 10716924,
+     "end": 11454832,
+     "mode": "summit",
+     "notes": 32,
+     "voice_rms": 0.0,
+     "gain": 0.07213364186462932,
+     "relative_db": -17.25
+    },
+    {
+     "start": 11640767,
+     "end": 12010653,
+     "mode": "home",
+     "notes": 5,
+     "voice_rms": 0.0,
+     "gain": 0.10339250363729503,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "The Shape of Growth",
+    "number": 5,
+    "frames": 12149696,
+    "gain": -1.9000000000000001,
+    "unscaled": {
+     "lufs": -12.5,
+     "peak": 0.1,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -15.59,
+      -12.2,
+      -11.5
+     ]
+    },
+    "master": {
+     "lufs": -14.4,
+     "peak": -1.8,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -17.49,
+      -14.1,
+      -13.4
+     ]
+    },
+    "aac": {
+     "lufs": -14.4,
+     "peak": -1.8,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -17.49,
+      -14.1,
+      -13.4
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.0002457049836183137,
+      -0.00019042622394451348
+     ],
+     "sample_peak": 0.8119003772735596,
+     "clips": 0,
+     "correlation": 0.9489
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 282,
+    "sections": 9,
+    "wav": "WAV/05 The Shape of Growth.wav",
+    "listen": "Listen/05 The Shape of Growth.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -12.6,
+     "peak": 0.0,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -15.6,
+      -12.3,
+      -11.5
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.0003056186660104631,
+      -0.00023676316962961208
+     ],
+     "sample_peak": 0.9998485445976257,
+     "clips": 0,
+     "correlation": 0.9556
+    },
+    "added_rms_db": -19.874
+   },
+   "hash": "75a0a9d5ad29cd5264fd0fc44199a127bd42fdcd7c517d52505094fe2ed87696",
+   "calibration_cents": -0.9122897292396474,
+   "beat_count": 542,
+   "sections": [
+    {
+     "start": 373820,
+     "end": 735937,
+     "mode": "seed",
+     "notes": 8,
+     "voice_rms": 0.0,
+     "gain": 0.05564147303729368,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1277142,
+     "end": 1816853,
+     "mode": "bass",
+     "notes": 20,
+     "voice_rms": 0.0128,
+     "gain": 0.07158577064323164,
+     "relative_db": -20.19
+    },
+    {
+     "start": 2357317,
+     "end": 3078067,
+     "mode": "answer",
+     "notes": 29,
+     "voice_rms": 0.0211,
+     "gain": 0.08644675676181787,
+     "relative_db": -20.01
+    },
+    {
+     "start": 3617760,
+     "end": 5056074,
+     "mode": "chamber",
+     "tag": "05a",
+     "notes": 33,
+     "relative_db": -17.52
+    },
+    {
+     "start": 5505032,
+     "end": 6938472,
+     "mode": "chamber",
+     "tag": "05b",
+     "notes": 49,
+     "relative_db": -17.51
+    },
+    {
+     "start": 7119453,
+     "end": 7665095,
+     "mode": "air",
+     "notes": 20,
+     "voice_rms": 0.0353,
+     "gain": 0.06201703270629333,
+     "relative_db": -23.19
+    },
+    {
+     "start": 8010720,
+     "end": 9438063,
+     "mode": "chamber",
+     "tag": "05c",
+     "notes": 70,
+     "relative_db": -17.52
+    },
+    {
+     "start": 9796522,
+     "end": 10686651,
+     "mode": "summit",
+     "notes": 44,
+     "voice_rms": 0.0105,
+     "gain": 0.05712621893646655,
+     "relative_db": -17.9
+    },
+    {
+     "start": 11225781,
+     "end": 11754998,
+     "mode": "home",
+     "notes": 9,
+     "voice_rms": 0.0,
+     "gain": 0.08554967339829785,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "Infinite Within",
+    "number": 6,
+    "frames": 12199616,
+    "gain": -2.0999999999999996,
+    "unscaled": {
+     "lufs": -11.9,
+     "peak": -0.3,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -14.5,
+      -11.85,
+      -10.5
+     ]
+    },
+    "master": {
+     "lufs": -14.0,
+     "peak": -2.4,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -16.6,
+      -13.95,
+      -12.6
+     ]
+    },
+    "aac": {
+     "lufs": -14.1,
+     "peak": -2.5,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -16.6,
+      -14.0,
+      -12.6
+     ]
+    },
+    "stats": {
+     "dc": [
+      -1.0805927215325975e-05,
+      -5.3287871970998864e-05
+     ],
+     "sample_peak": 0.7481788396835327,
+     "clips": 0,
+     "correlation": 0.9598
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 286,
+    "sections": 10,
+    "wav": "WAV/06 Infinite Within.wav",
+    "listen": "Listen/06 Infinite Within.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -12.0,
+     "peak": -0.3,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -14.6,
+      -11.9,
+      -10.5
+     ]
+    },
+    "stats": {
+     "dc": [
+      -1.36001648099154e-05,
+      -6.765869652658804e-05
+     ],
+     "sample_peak": 0.9528080224990845,
+     "clips": 0,
+     "correlation": 0.9637
+    },
+    "added_rms_db": -21.64
+   },
+   "hash": "a504d0923ebdb91133b5e9e803b59e3c4a6eab548c4bb3d48e3a149aa51a10b3",
+   "calibration_cents": 0.3624699393542236,
+   "beat_count": 534,
+   "sections": [
+    {
+     "start": 380001,
+     "end": 748081,
+     "mode": "seed",
+     "notes": 7,
+     "voice_rms": 0.0,
+     "gain": 0.08314669335966283,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1299007,
+     "end": 2030084,
+     "mode": "mirror",
+     "notes": 40,
+     "voice_rms": 0.0,
+     "gain": 0.07645840268958135,
+     "relative_db": -19.0
+    },
+    {
+     "start": 2761272,
+     "end": 3489964,
+     "mode": "canon",
+     "notes": 48,
+     "voice_rms": 0.0471,
+     "gain": 0.07123101212103115,
+     "relative_db": -20.82
+    },
+    {
+     "start": 3948791,
+     "end": 4496720,
+     "mode": "bass",
+     "notes": 16,
+     "voice_rms": 0.0006,
+     "gain": 0.0884873676406449,
+     "relative_db": -19.44
+    },
+    {
+     "start": 5042727,
+     "end": 5773317,
+     "mode": "air",
+     "notes": 24,
+     "voice_rms": 0.0481,
+     "gain": 0.07951100746306486,
+     "relative_db": -23.98
+    },
+    {
+     "start": 6419960,
+     "end": 7515266,
+     "mode": "answer",
+     "notes": 36,
+     "voice_rms": 0.0,
+     "gain": 0.072570758809868,
+     "relative_db": -18.7
+    },
+    {
+     "start": 7787890,
+     "end": 8152452,
+     "mode": "seed",
+     "notes": 7,
+     "voice_rms": 0.0444,
+     "gain": 0.09888744551062092,
+     "relative_db": -23.55
+    },
+    {
+     "start": 8428842,
+     "end": 9895435,
+     "mode": "chamber",
+     "tag": "06",
+     "notes": 43,
+     "relative_db": -17.53
+    },
+    {
+     "start": 10254620,
+     "end": 11170791,
+     "mode": "summit",
+     "notes": 60,
+     "voice_rms": 0.0351,
+     "gain": 0.07595377285612036,
+     "relative_db": -19.43
+    },
+    {
+     "start": 11444027,
+     "end": 11809635,
+     "mode": "home",
+     "notes": 5,
+     "voice_rms": 0.0,
+     "gain": 0.1286018137022299,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "Beautiful Disorder",
+    "number": 7,
+    "frames": 12214976,
+    "gain": -1.8,
+    "unscaled": {
+     "lufs": -12.8,
+     "peak": 0.0,
+     "lra": 4.2,
+     "s10_s50_s90": [
+      -15.4,
+      -12.7,
+      -11.3
+     ]
+    },
+    "master": {
+     "lufs": -14.6,
+     "peak": -1.8,
+     "lra": 4.2,
+     "s10_s50_s90": [
+      -17.2,
+      -14.5,
+      -13.1
+     ]
+    },
+    "aac": {
+     "lufs": -14.6,
+     "peak": -1.8,
+     "lra": 4.2,
+     "s10_s50_s90": [
+      -17.2,
+      -14.6,
+      -13.1
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00025074875945585445,
+      -0.00019378565937982228
+     ],
+     "sample_peak": 0.8083877563476562,
+     "clips": 0,
+     "correlation": 0.9589
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 312,
+    "sections": 10,
+    "wav": "WAV/07 Beautiful Disorder.wav",
+    "listen": "Listen/07 Beautiful Disorder.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -12.8,
+     "peak": 0.1,
+     "lra": 4.3,
+     "s10_s50_s90": [
+      -15.5,
+      -12.8,
+      -11.3
+     ]
+    },
+    "stats": {
+     "dc": [
+      -0.00030771492749759663,
+      -0.00023765633213383778
+     ],
+     "sample_peak": 0.9945343136787415,
+     "clips": 0,
+     "correlation": 0.9617
+    },
+    "added_rms_db": -21.311
+   },
+   "hash": "b608710e4d007aa5b1f31f54681eaf074217d8796ece28d1bb4015438c73f551",
+   "calibration_cents": 0.12615512254723762,
+   "beat_count": 553,
+   "sections": [
+    {
+     "start": 250628,
+     "end": 781472,
+     "mode": "air",
+     "notes": 19,
+     "voice_rms": 0.0,
+     "gain": 0.04972000608312598,
+     "relative_db": -21.0
+    },
+    {
+     "start": 1224111,
+     "end": 1932020,
+     "mode": "seed",
+     "notes": 18,
+     "voice_rms": 0.0007,
+     "gain": 0.07982163007252358,
+     "relative_db": -20.84
+    },
+    {
+     "start": 2286535,
+     "end": 2991921,
+     "mode": "answer",
+     "notes": 28,
+     "voice_rms": 0.0037,
+     "gain": 0.08145943551234734,
+     "relative_db": -18.93
+    },
+    {
+     "start": 3703398,
+     "end": 4411208,
+     "mode": "bass",
+     "notes": 28,
+     "voice_rms": 0.0166,
+     "gain": 0.07239605341916316,
+     "relative_db": -20.43
+    },
+    {
+     "start": 5209515,
+     "end": 5917580,
+     "mode": "mirror",
+     "notes": 28,
+     "voice_rms": 0.0,
+     "gain": 0.0735771458853847,
+     "relative_db": -19.0
+    },
+    {
+     "start": 6535832,
+     "end": 7245110,
+     "mode": "air",
+     "notes": 28,
+     "voice_rms": 0.0061,
+     "gain": 0.05260447047341396,
+     "relative_db": -21.38
+    },
+    {
+     "start": 7598640,
+     "end": 8656206,
+     "mode": "canon",
+     "notes": 54,
+     "voice_rms": 0.0,
+     "gain": 0.06922048471543508,
+     "relative_db": -17.9
+    },
+    {
+     "start": 9367573,
+     "end": 10772259,
+     "mode": "chamber",
+     "tag": "07",
+     "notes": 72,
+     "relative_db": -17.52
+    },
+    {
+     "start": 10950426,
+     "end": 11655614,
+     "mode": "summit",
+     "notes": 36,
+     "voice_rms": 0.0,
+     "gain": 0.07498835399379998,
+     "relative_db": -17.25
+    },
+    {
+     "start": 11832206,
+     "end": 12008823,
+     "mode": "home",
+     "notes": 1,
+     "voice_rms": 0.0,
+     "gain": 0.08227661979717711,
+     "relative_db": -20.0
+    }
+   ]
+  },
+  {
+   "track": {
+    "title": "Emergence",
+    "number": 8,
+    "frames": 12933056,
+    "gain": -1.1,
+    "unscaled": {
+     "lufs": -13.2,
+     "peak": -0.7,
+     "lra": 2.8,
+     "s10_s50_s90": [
+      -14.9,
+      -13.1,
+      -12.2
+     ]
+    },
+    "master": {
+     "lufs": -14.3,
+     "peak": -1.8,
+     "lra": 2.8,
+     "s10_s50_s90": [
+      -16.0,
+      -14.2,
+      -13.3
+     ]
+    },
+    "aac": {
+     "lufs": -14.3,
+     "peak": -1.8,
+     "lra": 2.8,
+     "s10_s50_s90": [
+      -16.0,
+      -14.2,
+      -13.34
+     ]
+    },
+    "stats": {
+     "dc": [
+      1.9253654327744236e-05,
+      -2.6375220369284853e-05
+     ],
+     "sample_peak": 0.8024972677230835,
+     "clips": 0,
+     "correlation": 0.9553
+    },
+    "error": 1.1920928955078125e-07,
+    "notes": 266,
+    "sections": 10,
+    "wav": "WAV/08 Emergence.wav",
+    "listen": "Listen/08 Emergence.m4a",
+    "verified_reconstruction_error": 1.1920928955078125e-07
+   },
+   "source": {
+    "original": {
+     "lufs": -13.2,
+     "peak": -0.8,
+     "lra": 2.8,
+     "s10_s50_s90": [
+      -14.9,
+      -13.1,
+      -12.3
+     ]
+    },
+    "stats": {
+     "dc": [
+      2.1978193734022564e-05,
+      -2.977690908611783e-05
+     ],
+     "sample_peak": 0.9051995277404785,
+     "clips": 0,
+     "correlation": 0.9595
+    },
+    "added_rms_db": -21.145
+   },
+   "hash": "f9ea647cb4e212c94edf8d6c123153c5ff5530f7613a1d02554508aff87c06c2",
+   "calibration_cents": 0.24139481680618532,
+   "beat_count": 578,
+   "sections": [
+    {
+     "start": 204874,
+     "end": 741767,
+     "mode": "seed",
+     "notes": 9,
+     "voice_rms": 0.0,
+     "gain": 0.05470183652192814,
+     "relative_db": -20.8
+    },
+    {
+     "start": 1191203,
+     "end": 1729869,
+     "mode": "bass",
+     "notes": 12,
+     "voice_rms": 0.0124,
+     "gain": 0.07286592803954604,
+     "relative_db": -20.17
+    },
+    {
+     "start": 2539919,
+     "end": 3262741,
+     "mode": "mirror",
+     "notes": 18,
+     "voice_rms": 0.0143,
+     "gain": 0.0853331778389313,
+     "relative_db": -19.89
+    },
+    {
+     "start": 3803354,
+     "end": 4701119,
+     "mode": "answer",
+     "notes": 21,
+     "voice_rms": 0.0125,
+     "gain": 0.09801482806162964,
+     "relative_db": -19.47
+    },
+    {
+     "start": 5240336,
+     "end": 5780324,
+     "mode": "air",
+     "notes": 12,
+     "voice_rms": 0.0023,
+     "gain": 0.0670008685089308,
+     "relative_db": -21.14
+    },
+    {
+     "start": 6318544,
+     "end": 7396905,
+     "mode": "canon",
+     "notes": 51,
+     "voice_rms": 0.0182,
+     "gain": 0.05756762015470312,
+     "relative_db": -19.03
+    },
+    {
+     "start": 8113313,
+     "end": 9541161,
+     "mode": "chamber",
+     "tag": "08",
+     "notes": 61,
+     "relative_db": -17.51
+    },
+    {
+     "start": 9809344,
+     "end": 10700337,
+     "mode": "summit",
+     "notes": 42,
+     "voice_rms": 0.0041,
+     "gain": 0.06066578815790664,
+     "relative_db": -17.5
+    },
+    {
+     "start": 11234724,
+     "end": 11945571,
+     "mode": "reprise",
+     "notes": 36,
+     "voice_rms": 0.0278,
+     "gain": 0.054925997519478374,
+     "relative_db": -19.42
+    },
+    {
+     "start": 12303960,
+     "end": 12657968,
+     "mode": "home",
+     "notes": 4,
+     "voice_rms": 0.0,
+     "gain": 0.13512429209105878,
+     "relative_db": -20.0
+    }
+   ]
+  }
+ ],
+ "versions": {
+  "numpy": "2.4.6",
+  "python": "3.13.4",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+ }
+}

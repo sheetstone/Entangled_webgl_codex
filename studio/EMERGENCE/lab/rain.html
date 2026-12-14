@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨后三音 · EMERGENCE</title>
+<style>
+body{background:#0c1718;color:#f4ebcf;font:16px system-ui;margin:0}
+main{width:min(90%,920px);margin:10vh auto}
+header,footer,section{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header,footer{color:#93bcb3;font:13px monospace;letter-spacing:.07em}
+h1{font:normal clamp(32px,6vw,66px) Georgia;margin:.65em 0 .25em}
+p{line-height:1.9;color:#bed1c9}
+canvas{width:100%;display:block;background:#112223;border-radius:9px}
+input{accent-color:#98d7be;vertical-align:middle}
+#seek{width:100%;margin:14px 0 26px}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;padding:10px 15px;border:1px solid #547068;border-radius:7px}
+button[aria-pressed=true]{background:#a9dec5;color:#14322d}
+footer{margin-top:40px;border-top:1px solid #304e4c;padding-top:20px}
+a{color:inherit}label{font-size:14px}
+</style>
+<main><header>EMERGENCE　 /　05 <span>THE SHAPE OF GROWTH</span></header>
+<h1>Three Notes After Rain</h1><p>雨后三音　·　G　B♭　D<br>听开头三个音怎样长成一句旋律。人声出现，让它独自唱一会儿。</p>
+<canvas width="1500" height="310"></canvas>
+<input id="seek" type="range" aria-label="进度" min="0" max="1" step=".001" value="0">
+<section><button id="play" disabled>载入中</button><div><button class="m">原曲</button> <button class="m" aria-pressed="true">合奏</button> <button class="m">独奏</button></div>
+<label>合奏中的旋律 <input type="range" id="level" min="-12" max="4" step=".5" value="0"><output>0 dB</output></label></section>
+<footer><span id="time"></span><span>空格播放　·　1 / 2 / 3 切换</span><a href="Three%20Notes%20After%20Rain.mid" download>下载 MIDI ↓</a></footer></main>
+<script type="module">
+const score=await (await fetch('score.json')).json(),ctx=new AudioContext({sampleRate:48000});
+const buffers=await Promise.all(['Original','Stem'].map(async f=>ctx.decodeAudioData(await (await fetch(f+'.wav')).arrayBuffer())));
+const $=s=>document.querySelector(s),m=[...document.querySelectorAll('.m')],play=$('#play'),seek=$('#seek'),level=$('#level'),d=buffers[0].duration;
+let nodes=[],mode=1,run=false,offset=0,start=0;
+const pos=()=>run?(offset+Math.max(0,ctx.currentTime-start))%d:offset;
+function mix(){
+ const {Original:A,Duet:B,Solo:C}=score.levels;
+ let g=[[1,0],[10**((B.gain-A.gain)/20),10**((B.gain+Number(level.value))/20)],[0,10**(C.gain/20)]][mode];
+ nodes.forEach(([s,v],i)=>v.gain.setTargetAtTime(g[i],ctx.currentTime,.008));
+ m.forEach((b,i)=>b.ariaPressed=String(i===mode));
+ $('output').value=level.value+' dB';
+}
+function launch(){
+ nodes.forEach(([n,v])=>{n.stop();v.disconnect()});nodes=[];
+ play.textContent=run?'暂停':'播放';if(!run)return;
+ start=ctx.currentTime+.05;
+ nodes=buffers.map(buf=>{let n=ctx.createBufferSource(),v=ctx.createGain();v.gain.value=0;n.buffer=buf;n.loop=true;n.connect(v).connect(ctx.destination);n.start(start,offset);return[n,v]});mix()
+}
+play.disabled=false;launch();play.onclick=()=>{ctx.resume();offset=pos();run=!run;launch()};
+seek.oninput=()=>{offset=seek.value*d;launch()};level.oninput=mix;
+m.forEach((b,i)=>b.onclick=()=>{mode=i;mix()});
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();play.click()}if(['1','2','3'].includes(e.key))m[Number(e.key)-1].click()};
+const c=$('canvas').getContext('2d');
+function draw(){
+ let t=pos();seek.value=t/d;$('#time').textContent=t.toFixed(1)+' / '+d.toFixed(1)+' s';
+ c.clearRect(0,0,1500,310);
+ for(let i=0;i<64;i+=4){c.fillStyle='#263f3f';c.fillRect(i*1500/64,0,2,310)}
+ c.font='24px system-ui';c.fillStyle='#acd1c3';
+ [3,5,8,13,'人声',3].forEach((s,i)=>c.fillText(s,[0,8,16,32,48,56][i]*1500/64+12,39));
+ for(const e of score.events){c.fillStyle=e.sample/48000<=t?'#f6ce82':'#79b1a4';c.fillRect(e.sample/48000/d*1500,252-(e.note-65)*15,(e.end-e.beat)*1500/64,10)}
+ c.fillStyle='#f6e6c8';c.fillRect(t/d*1500,0,2,310);requestAnimationFrame(draw)
+}draw()
+</script></html>

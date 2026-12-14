@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMERGENCE · 全曲试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c1e;color:#f3ebd7;font:15px system-ui}
+main{width:min(1100px,92vw);margin:7vh auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer,small,time{font:13px monospace;color:#9dbdb1}header,footer{letter-spacing:.08em;padding:15px 0;border-bottom:1px solid #34504d}
+article{display:grid;grid-template-columns:30% 1fr;gap:5%;margin:40px 0}
+button{background:transparent;color:inherit;cursor:pointer;border-radius:6px;border:1px solid #46605b;font:inherit;padding:10px}
+button:hover{border-color:#f1c887}button[aria-pressed=true]{background:#b8decf;color:#122421}
+nav{display:grid;gap:4px;align-content:start}nav button{font:16px Georgia;text-align:left;padding:13px;border-color:transparent}
+nav button span{font:13px monospace;margin-right:14px;opacity:.72}
+h1{font:clamp(32px,4vw,51px) Georgia,serif;line-height:1.06;margin:12px 0 28px}
+h2{font-size:16px;font-weight:400;color:#e8c897;margin:30px 0 15px}
+audio{width:100%;height:45px;margin:5px 0 18px}#modes,#cues{display:flex;gap:8px;flex-wrap:wrap}
+#modes button{font-size:14px}#cues button{display:grid;text-align:left;gap:6px;font-size:14px;flex:1 1 120px}
+#cues button.now{border-color:#f1c887;color:#f1c887}
+#bar{margin:0 0 10px;height:12px;position:relative;background:#263c3a;border-radius:4px}
+#bar span{position:absolute;height:100%;border-radius:2px}#bar i{position:absolute;height:20px;top:-4px;width:2px;background:white}
+footer{border-top:1px solid #34504d;border-bottom:0;line-height:1.8}
+@media(max-width:800px){article{display:flex;flex-direction:column-reverse;gap:24px;margin:20px 0}nav{grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:8px}main{margin:2vh auto}#cues button{flex-basis:95px}header,footer{font-size:11px}}
+</style>
+<main><header><span>theMoon follower　/　EMERGENCE</span><span>THE MATHEMATICS OF BEING</span></header>
+<article><nav></nav><section><small></small><h1></h1><div id="bar"></div><audio controls preload="metadata"></audio>
+<div id="modes"></div><h2></h2><div id="cues"></div></section></article>
+<footer><span>空格播放　·　点段落跳转　·　切换声部保留进度</span><span>分轨保留混音电平，独听时音量较轻</span></footer></main>
+<script type="module">
+let {album,items}=await (await fetch('/index.json')).json()
+const $=s=>document.querySelector(s),p=$('audio'),btn=(a,name,fn)=>{const b=document.createElement('button');b.textContent=name;b.onclick=fn;$(a).append(b);return b};
+const names={seed:'动机',mirror:'换声',bass:'低音领奏',answer:'回声',air:'悬浮',canon:'交织',summit:'合流',home:'归来',reprise:'雨后三音','05a':'枝尖','05b':'根系','05c':'雨林'};
+const voices={Master:'完整合奏',Instruments:'新增合奏',Upper:'高声部',Middle:'中声部',Lower:'低声部'}
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const subtitles=['越过十二扇窗','两滴水的距离','三问五答','同一口呼吸','雨后三音','一粒无穷','偏离的星','众声成河'];
+let selected,mode,cues;
+function sound(part,t,run){
+ mode=part;p.src=selected.i?'/'+selected.i+'/'+mode+'.wav':'/full.wav'
+ p.currentTime=t;[...$('#modes').children].forEach(b=>b.ariaPressed=String(b.dataset.key===part))
+ if(run)p.play().catch(()=>{})
+}
+function choose(song,run){
+ selected=song;const full=!song.i;
+ $('h1').textContent=song.title;$('small').textContent=full?'连续训练　/　08 TRACKS':'0'+song.i+'　/　'+subtitles[song.i-1]
+ $('h2').textContent=full?'专辑章节':'主题出场　·　金色标出原试听段落'
+ $('#modes').replaceChildren();$('#bar').replaceChildren();$('#cues').replaceChildren()
+ if(!full)for(const k of ['Master','Instruments',...song.parts])btn('#modes',voices[k],()=>sound(k,p.currentTime,!p.paused)).dataset.key=k
+ cues=song.cues
+ for(const c of cues){
+ let b=btn('#cues','',()=>{p.currentTime=c.t;p.play()});let stamp=document.createElement('time');stamp.textContent=clock(c.t);b.append(stamp,names[c.name]||c.name)
+ const el=document.createElement('span');el.style.cssText='left:'+100*c.t/song.duration+'%;width:'+99.4*(c.end-c.t)/song.duration+'%;background:'+(c.name.startsWith('0')?'#e2b775':'#7daea2');$('#bar').append(el)
+ }
+ $('#bar').append(document.createElement('i'))
+ for(let b of $('nav').children)b.ariaPressed=String(Number(b.dataset.i)===song.i)
+ sound('Master',0,run)
+}
+if(album.length)items.unshift({i:0,title:'Continuous Workout',duration:(album[7].start+album[7].frames)/48000,cues:album.map((v,i)=>({name:v.title,t:v.chapter/48000,end:(album[i+1]?.chapter??v.start+v.frames)/48000}))})
+for(let s of items){let b=btn('nav',s.title,()=>choose(s,true));b.dataset.i=s.i;let num=document.createElement('span');num.textContent=s.i?'0'+s.i:'∞';b.prepend(num)}
+p.ontimeupdate=()=>{let t=p.currentTime;$('#bar i').style.left=100*t/selected.duration+'%';[...$('#cues').children].forEach((b,k)=>b.classList.toggle('now',t>=cues[k].t&&t<cues[k].end))}
+p.onended=()=>{if(mode==='Master'&&selected.i){let next=items.find(a=>a.i===selected.i+1);if(next)choose(next,true)}}
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();p.paused?p.play():p.pause()}}
+choose(items[0],false)
+</script></html>

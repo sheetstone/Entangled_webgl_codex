@@ -1,0 +1,193 @@
+{
+  "02-Duet.mp4": {
+    "duration": 30,
+    "file": "02-Duet",
+    "seed": 0,
+    "start": 124.304,
+    "still": 10,
+    "internalWidth": 1920,
+    "internalHeight": 1080,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "duration": "30.000000",
+          "nb_frames": "900",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "browser": "145.0.7632.6",
+    "elapsed": 36.969826166,
+    "internal_width": 1920,
+    "mean_luma_range": [
+      92.6031265258789,
+      128.6815948486328
+    ],
+    "adjacent_luma_max_change": 1.4162521362304688,
+    "min_delta": 1.4226388931274414,
+    "max_delta": 2.855902671813965
+  },
+  "04-Breath.mp4": {
+    "duration": 30,
+    "file": "04-Breath",
+    "seed": 0,
+    "start": 104.194,
+    "still": 14,
+    "internalWidth": 1920,
+    "internalHeight": 1080,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "duration": "30.000000",
+          "nb_frames": "900",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "browser": "145.0.7632.6",
+    "elapsed": 42.469299334,
+    "internal_width": 1920,
+    "mean_luma_range": [
+      91.50076293945312,
+      145.3124237060547
+    ],
+    "adjacent_luma_max_change": 2.719573974609375,
+    "min_delta": 1.8096528053283691,
+    "max_delta": 4.652430534362793
+  },
+  "07-Storm.mp4": {
+    "duration": 30,
+    "file": "07-Storm",
+    "seed": 0,
+    "start": 195.158,
+    "still": 12,
+    "internalWidth": 1920,
+    "internalHeight": 1080,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "duration": "30.000000",
+          "nb_frames": "900",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "browser": "145.0.7632.6",
+    "elapsed": 44.1241235,
+    "internal_width": 1920,
+    "mean_luma_range": [
+      60.981040954589844,
+      79.91715240478516
+    ],
+    "adjacent_luma_max_change": 1.1594467163085938,
+    "min_delta": 2.1295833587646484,
+    "max_delta": 4.155555725097656
+  },
+  "08-Bloom.mp4": {
+    "duration": 30,
+    "file": "08-Bloom",
+    "seed": 0,
+    "start": 169.027,
+    "still": 29,
+    "internalWidth": 1920,
+    "internalHeight": 1080,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "duration": "30.000000",
+          "nb_frames": "900",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "duration": "30.000000",
+          "nb_frames": "1408"
+        }
+      ]
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "browser": "145.0.7632.6",
+    "elapsed": 44.79906520800001,
+    "internal_width": 1920,
+    "mean_luma_range": [
+      92.41041564941406,
+      135.1115264892578
+    ],
+    "adjacent_luma_max_change": 3.800140380859375,
+    "min_delta": 1.755555510520935,
+    "max_delta": 4.66118049621582
+  },
+  "reel": [
+    {
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "duration": "120.000000",
+      "nb_frames": "3600",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "duration": "120.000000",
+      "nb_frames": "5626"
+    }
+  ]
+}

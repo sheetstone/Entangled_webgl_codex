@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMERGENCE · Prism</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070b17;color:#e7eafb;font:15px system-ui}
+main{width:min(96vw,calc((100vh - 168px)*1.77778));margin:2vh auto}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0}
+header{letter-spacing:.12em;color:#bdcef4}button,select{border:1px solid #444963;border-radius:5px;background:#0e162b;color:inherit;padding:10px;cursor:pointer;font:inherit}
+canvas{display:block;width:100%;aspect-ratio:16/9}canvas:fullscreen{object-fit:contain;background:#000}
+button[aria-pressed=true]{color:#0b1021;background:#adc6ff}input{flex:1;accent-color:#a8bcf9}
+@media(max-width:760px),(max-height:480px){main{width:96vw}button,select{padding:6px;font-size:13px}}
+</style>
+<main><header>EMERGENCE　/　PRISM<select aria-label="曲目"><option value="1">01　越过十二扇窗</option><option value="2">02　两滴水的距离</option><option value="3">03　三问五答</option><option value="4">04　同一口呼吸</option><option value="5">05　雨后三音</option><option value="6">06　一粒无穷</option><option value="7">07　偏离的星</option><option value="8">08　众声成河</option></select><div id="variants"></div></header>
+<canvas width="1280" height="720"></canvas><section><button id="play">播放</button><input type="range" aria-label="进度" min="0" max="30" step=".01" value="0"><output></output><button id="full">全屏</button></section>
+</main><script src="engine.js"></script><script type="module">
+const $=q=>document.querySelector(q),c=$('canvas'),p=$('#play'),s=$('select'),seek=$('input');
+const cfg=await (await fetch('scenes.json')).json();
+const files={};await Promise.all(['branch.frag','branch.vert','response.glsl','cut.glsl'].map(async n=>files[n]=await (await fetch(n)).text()));
+build(c,files);
+let ctx,t=0,run=false,start=0,voice,version=0,ready=false;
+const ac=new AudioContext(),cache=new Map();
+function stop(){if(voice){voice.stop();voice.disconnect();voice=null}}
+function paint(){if(!ready)return;renderAtTime(ctx.start+t);seek.value=t;$('output').value=t.toFixed(1)+' / 30 s'}
+function frame(){if(ready&&run){t=Math.max(0,ac.currentTime-start);if(t>=30){t=0;launch()}paint()}requestAnimationFrame(frame)}
+function launch(){stop();p.textContent=run?'暂停':'播放';if(!run||!ready)return;
+ voice=ac.createBufferSource();voice.buffer=ctx.buffer;voice.connect(ac.destination);
+ start=ac.currentTime+.04-t;voice.start(start+t,t)}
+function variant(k){setSeed(k);[...$('#variants').children].forEach((b,j)=>b.ariaPressed=String(k===j));paint()}
+for(let i=0;i<4;i++){const b=document.createElement('button');b.textContent='ABCD'[i];b.onclick=()=>variant(i);$('#variants').append(b)}
+async function choose(){
+ const key=++version,id=Number(s.value);stop();ready=false;t=0;$('output').value='载入中';
+ if(!cache.has(id)){
+ const [score,buffer]=await Promise.all([fetch(id+'.json').then(r=>r.json()),fetch(id+'.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))]);
+ cache.set(id,{...score,buffer,id,start:cfg[id].start})}
+ if(key!==version)return;ctx=cache.get(id);selectScene(ctx);ready=true;variant(cfg[id].seed);launch()
+}
+p.onclick=()=>{ac.resume();run=!run;launch()};seek.oninput=()=>{t=Math.min(29.99,+seek.value);launch();paint()};
+s.onchange=choose;$('#full').onclick=()=>c.requestFullscreen();document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();p.click()}};
+const initial=new URLSearchParams(location.search).get('track');if(cfg[initial])s.value=initial;
+frame();choose()
+</script></html>

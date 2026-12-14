@@ -1,0 +1,24 @@
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+function edit(s,a,b){if(!s.includes(a))throw Error('Source changed: '+a);return s.replace(a,b)}
+const files=Object.fromEntries(['cut.glsl','response.glsl','branch.vert','branch.frag'].map(p=>[p,read('../'+p)]));
+let engine=edit(read('../engine.js'),'let ctx,seed=0;', 'let ctx,seed=0; window.filmContext=x=>ctx=x;');
+engine=edit(engine,'gl.useProgram(p);','gl.useProgram(p);window.filmUniform(p);');
+let f=edit(files['cut.glsl'],'uniform vec2 res;','uniform vec2 res;uniform vec4 arc;');
+f=edit(f,'#include response',read('grade.glsl')+'\n#include response');
+f=edit(f,'vec2 p=(2.*gl_FragCoord.xy-res)/res.y;','vec2 p=camera((2.*gl_FragCoord.xy-res)/res.y);');
+f=edit(f,'vec4(pow(max(c,0.),vec3(.83)),1.)','vec4(resolveFilm(pow(max(c,0.),vec3(.83))),1.)');
+f=edit(f,'float path=t*.27;', 'float path=t*.236+.53*sin(arc.x*.061)+24.;');
+f=edit(f,'float bend=.16*sin(.29*t+seed);','float bend=.15*sin(.24*t+seed)+.045*arc.y;');
+files['cut.glsl']=f;
+let b=edit(files['branch.vert'],'uniform vec2 res;','uniform vec2 res;uniform vec4 arc;');
+b=edit(b,'2.26+.214*t','arc.y');
+b=edit(b,'float orbit=.32','float orbit=.61*sin(arc.x*.038)+.32');
+b=edit(b,'float zoom=.96','float zoom=.96+.135*sin(arc.x*.047)');
+files['branch.vert']=b;
+let r=edit(files['response.glsl'],'float opening=smoothstep(0.,26.,t);','float opening=.36*smoothstep(0.,160.,arc.x)+.36*arc.y+.28*smoothstep(190.,252.,arc.x);');
+r=edit(r,'smoothstep(20.,30.,t)','smoothstep(232.,259.,arc.x)');
+r=edit(r,'smoothstep(20.,29.85,t)','smoothstep(234.,261.,arc.x)');
+r=edit(r,'float aperture=.055+bridge*.72;', 'float aperture=.055+bridge*.92+1.72*smoothstep(252.,269.,arc.x);');
+files['response.glsl']=r;
+export const src={engine,files,arrange:read('arrangement.js')};

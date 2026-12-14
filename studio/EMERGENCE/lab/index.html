@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMERGENCE · 听觉实验 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141c;color:#f4efdf;font:15px system-ui,sans-serif}
+main{width:min(940px,93vw);margin:6vh auto}header,footer,section{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{letter-spacing:.16em;border-bottom:1px solid #38454b;padding-bottom:1em;color:#96c9c7}
+h1{font:clamp(31px,5vw,54px) Georgia,serif;margin:.9em 0 .2em}p{line-height:1.7;color:#c9d2d4}
+button{border:1px solid #475662;border-radius:6px;background:#101e29;color:inherit;cursor:pointer;font:inherit;padding:12px}
+button:hover{border-color:#d9ece9}button[aria-pressed=true]{background:#a7e2d6;color:#091b22}
+canvas{display:block;width:100%;height:88px}input{width:100%;margin:12px 0 20px;accent-color:#a7e2d6}
+output,small{font:13px monospace;color:#94babd}#tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:35px 0 20px}
+#tracks button{text-align:left;font-size:14px;padding:14px}#tracks b{display:inline-block;margin-right:16px;font-weight:400;opacity:.7}
+footer{font-size:12px;color:#98aaad}#play{min-width:96px}
+@media(max-width:600px){main{margin-top:3vh}#tracks{grid-template-columns:1fr;margin-top:20px}section{gap:6px}button{padding:10px}#play{min-width:70px}footer{line-height:1.7}}
+</style>
+<main><header>EMERGENCE <small>01 / MEMORY STUDIES</small></header>
+<h1></h1><section><strong></strong><output></output></section><p></p>
+<canvas width="1440" height="144" aria-label="乐器声部与切片时刻"></canvas>
+<input id="seek" aria-label="进度" type="range" min="0" max="1" step=".001" value="0">
+<section><button id="play">播放</button><div id="mix"><button>A　原曲</button> <button aria-pressed="true">B　重组</button> <button>Δ　差异</button> <button>独奏</button></div>
+<label><input style="width:auto;margin:0" type="checkbox" checked> 单段循环</label></section>
+<div id="tracks"></div>
+<footer>Δ 含被替换声部的反相信号，保持混音前增益。<span>空格　播放　·　1 / 2 / 3 / 4　切换声部</span></footer></main>
+<script type="module">
+const $=q=>document.querySelector(q), seek=$('#seek'),mix=[...$('#mix').children], play=$('#play');
+const flow=location.port==='4193';
+if(flow){
+ document.title='EMERGENCE · Flow 02';
+ $('header small').textContent='02 / FLOW';
+ $('footer').firstChild.textContent='独奏保留混音电平。浅绿为回应，竖线为局部拍点。';
+ ['原曲','旋律版','纯回声','独奏'].forEach((label,i)=>mix[i].textContent=label);
+}
+const names=flow?['折返','合声','三点律动','呼吸','生长','缩影','偏移','归来']:['折返','未来的元音','空拍接管','五个脉搏','生长的句子','递归的记忆','受控的失序','七首歌的合奏'];
+const cues=flow?['听每两小节后半句，音高先跳上去，再一步步回落。','三个音逐级向上。后半段主唱出现时，回答会变轻或留空。','三次回答间隔各一拍半，下一组之前留出长空隙。','两次回答之间的距离逐渐缩短，听它怎样让开主唱。','同一条旋律从一个音长到八个音，再收回到一个音。','同一组三音先舒展，再用一半的时间回答自己。','前两个落点固定，最后一个音交替提前或推迟。','回到开场的上跳与回落，这次只用终曲自己的声音。']:['跟着一个短音走。下一句里，音序和音头都反过来，吸向下一拍。','先听漂移的双音。后半段歌声进入时，试着认出开头声音的来源。','听每组末尾。三个正向落点之外的五个空位，开始倒着接管伴奏。','从左右两边寻找五个速度略有差别的脉搏，听它们逐渐靠拢。','每两小节长出更多音符。到第 13 个音时，下一句会骤然变短。','一条旋律内部藏着两条更小、更快的回答。注意半速和倍速的尾部。','先听两小节稳定节拍，然后注意每次切片的声音和方向如何改变。','前七首各交出一段声音。后半段，开篇的旋律轮廓重新出现。'];
+const plan=await (await fetch('grid.json')).json(),ctx=new AudioContext({sampleRate:48000});
+let group=[],voices=[],gains=[],at=0,offset=0,run=false,mode=1,track=0,version=0,pending=false;
+const duration=()=>plan[track].n/48000;
+function stop(){for(const v of voices){v.onended=null;v.stop();v.disconnect()}for(const g of gains)g.disconnect();voices=[];gains=[]}
+function position(){return Math.min(duration(),offset+(run&&!pending?Math.max(0,ctx.currentTime-at):0))}
+function start(){
+ stop();if(!run||pending)return;
+ if(offset>=duration())offset=0;
+ at=ctx.currentTime+.04;
+ group.forEach((buf,i)=>{
+  const v=ctx.createBufferSource(),g=ctx.createGain();
+  v.buffer=buf;g.gain.value=mode===i?1:0;v.connect(g).connect(ctx.destination);
+  if(i===0)v.onended=()=>{offset=0;if($('input[type=checkbox]').checked)start();else choose((track+1)%8)};
+  v.start(at,offset);voices.push(v);gains.push(g);
+ });
+}
+function set(m){mode=m;mix.forEach((b,i)=>{b.ariaPressed=String(i===m);gains[i]?.gain.setTargetAtTime(i===m?1:0,ctx.currentTime,.008)})}
+function draw(data){
+ const c=$('canvas').getContext('2d');c.clearRect(0,0,1440,144);
+ for(let i=0;i<64;i++){c.fillStyle=i%4?'#1b2c35':'#32434b';c.fillRect(flow?data.half_beats[2*i]*1440/plan[track].n:i*22.5,0,1,144)}
+ for(let e of data.events){
+  c.fillStyle=e.replace?'#e5a77c':e.backwards?'#90a9e0':'#99e5d2';
+  c.fillRect(e.sample/plan[track].n*1440,10+(1+(e.pan||0))*48+(e.replace?62:0),Math.max(3,e.frames/plan[track].n*1440),e.replace?7:4+(e.amp||0)*8)
+ }
+}
+async function choose(i){
+ stop();const id=++version;pending=true;track=i;offset=0;seek.value=0;$('output').textContent="载入中…";
+ const tag=String(i+1).padStart(2,'0')+'/';
+ $('h1').textContent=plan[i].title;$('strong').textContent=names[i];$('p').textContent=cues[i];
+ [...$('#tracks').children].forEach((b,k)=>b.ariaPressed=String(i===k));
+ try{
+ const [score,...buffers]=await Promise.all([fetch(tag+'score.json').then(r=>r.json()),...(flow?['Original','Flow','Echo','Solo']:['Original','Recomposed','Difference','Instrument']).map(n=>fetch(tag+n+'.wav').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)))]);
+ if(id!==version)return;
+ group=buffers;pending=false;draw(score);start();
+ }catch(e){if(id===version)$('p').textContent='载入失败 '+e}
+}
+plan.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+t.title;b.onclick=()=>choose(i);$('#tracks').append(b)});
+play.onclick=()=>{ctx.resume();offset=position();run=!run;play.textContent=run?'暂停':'播放';start()};
+mix.forEach((b,i)=>b.onclick=()=>set(i));
+seek.oninput=()=>{offset=Number(seek.value)*duration();start()};
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();play.click()}if(['1','2','3','4'].includes(e.key))set(Number(e.key)-1)};
+function update(){const p=position();seek.value=p/duration();$('output').textContent=pending?'载入中…':plan[track].bpm.toFixed(2)+' BPM　'+p.toFixed(1)+' / '+duration().toFixed(1)+' s';requestAnimationFrame(update)}
+set(1);choose(0);update();
+</script></html>

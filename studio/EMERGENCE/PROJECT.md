@@ -1,16 +1,38 @@
 # EMERGENCE · The Mathematics of Being
 
+[Release index and research notes](README.md) · Full 05 and the original Prism film are final. The pilot instructions below document earlier stages.
+
 The Geometry of Rhythm is the first audiovisual study. One cyclic event score sets both the metallic accents and the crystal facets they illuminate. Perfect Imperfection is an isolated listening study of a pure third, a tempered third and deliberate beating.
 
 ## Source inventory
 
 The eight artist-supplied stereo MP3s in `originals/` are present locally. On 2026-12-13 their SHA-256 digests, durations, 48 kHz stereo format and embedded ACE recording IDs were checked against [sources.json](config/sources.json). Album order is E04 A, E01 A, E02 B, E05 A, E06 A, E03 B, E07 B, E08 B. These labels identify the supplied takes. The unrelated 359.679 s title match is excluded. No new ACE calls.
 
-## Resume here · source01
+## Visual studies · [Prism 01](visual/prism/README.md)
+
+Eight 30-second audiovisual studies built from full05 scores. Run `python3 -B visual/prism/serve.py` for [live playback](http://127.0.0.1:4197/).
+
+## Full album · [Complete arrangements and master QA](experiments/FULL05.md)
+
+The eight full-length tracks and the continuous workout mix are in `exports/full05/`. Run `python3 -B production/player.py` for [local playback](http://127.0.0.1:4196/). Originals, the ten audition arrangements and prior experiments remain separate.
+
+## Earlier audio study · [Chamber 04](experiments/CHAMBER04.md)
+
+Run `python3 -B lab/chamber.py` for the ten counterpoint previews.
+
+## Earlier audio study · [Flow 02](experiments/FLOW02.md)
+
+Run `python3 -B lab/serve.py --flow` for the forward-only comparisons.
+
+## Earlier audio study · [Memory 01](experiments/MEMORY01.md)
+
+Eight 16-bar recompositions and a synchronized listening desk. Run `python3 -B lab/serve.py` from this directory after rendering.
+
+## Earlier pilot · source01
 
 [Original](exports/source01/Original.wav) · [Subtle](exports/source01/Subtle.wav) · [Integrated](exports/source01/Integrated.wav) · [Math stem](exports/source01/Math%20Stem.wav) · [1080p preview](exports/source01/Geometry%20-%20Crystal%20797.mp4)
 
-E02 B now has a real-source trial. [Listening notes and QA](experiments/SOURCE01.md) distinguish this from the synthetic demonstration. The next artistic decision is whether to keep the crystal layers and at what level before making the full-length arrangement. No full album mix or release render has been approved.
+E02 B now has a real-source trial. [Listening notes and QA](experiments/SOURCE01.md) distinguish this from the synthetic demonstration. This was the initial pilot before the full audio arrangements.
 
 From this directory, verify the originals with `python3 -B inventory.py`. Rebuild only in a fresh output directory. The default `python3 -B geometry_source.py` creates exports/source01. After generating the original pilot visuals below, `python3 -B visual/source_preview.py` pairs the same three crystal renders with the Integrated audio. Audio generation works without the visual build.
 
